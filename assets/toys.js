@@ -9,9 +9,11 @@ const TOYS = (() => {
   const word = (g, s, x, y, c, size = 15, al = 'center', font = '700') => { g.fillStyle = c; g.font = font === 'head' ? `${size}px Anton,Impact,sans-serif` : `${font} ${size}px "DM Sans",system-ui,sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); };
   const rnd = (s) => () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
 
+  // 0. the opening scene is a picture (assets/world-*.jpg, computed point by point); all that moves is a falling star now and then
+  T.world = (E) => { E.done(); return { draw(g, t) { if (E.calm) return; const u = (t % 11) - 2.2, k = Math.floor(t / 11); if (u < 0 || u > .9) return; const x = E.W * (.22 + .5 * ((k * .618) % 1)) + u * E.W * .22, y = E.H * (.40 + .10 * ((k * .37) % 1)) + u * E.H * .07, a = Math.sin(Math.PI * u / .9), q = g.createLinearGradient(x, y, x - 70, y - 22); q.addColorStop(0, `rgba(255,250,235,${.9 * a})`); q.addColorStop(1, 'rgba(255,250,235,0)'); g.strokeStyle = q; g.lineWidth = 1.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 70, y - 22); g.stroke(); } }; };
   // 1. the flap board: what was printed, and what the sum gives
   const BOARD = [
-    ['Gold coins on the|galleon San José,|in the news', '11,000,000', '750,000', 'At most, if every peso aboard was a big gold coin. Eleven million of those weigh 298 tonnes.', '25730801'],
+    ['Gold coins on the|galleon San José,|in the news', '11,000,000', '750,000', 'At most, in big gold coins. 11 million weigh 298 tonnes.', '25730801'],
     ['Farthest apart|Earth and Mars|can ever be', '460 M KM', '401.4 M KM', 'A release printed a distance the two orbits cannot reach.', '25021196'],
     ['How much harder|Titan’s air|presses than ours', '60 %', '45 %', 'The 60 is older than the landing.', '25021196'],
     ['Men in the great|pirate trial|of 1722, added up', '276', '267', 'The ten lines above the total add to 267. Two figures changed places.', '25730801'],

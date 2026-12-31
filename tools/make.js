@@ -4,7 +4,8 @@
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'), DP = 'https://loialabs.com/depositpages/', SITE = 'https://loialabs.com/', // the one place the address is written; the file CNAME holds it for GitHub
   MATH = require('../assets/math.js'), RECORDS = new Function(fs.readFileSync(path.join(__dirname, '../assets/records.js'), 'utf8') + ';return RECORDS')(), many = (k) => RECORDS.filter((r) => r.k === k).length, REC = Object.fromEntries(RECORDS.map((r) => [r.id, r])), to = (id) => { if (!REC[id]?.u) throw new Error('no direct link for ' + id); return REC[id].u; }; // one tap: the PDF, the 3D page itself, or the record
 const C = [
-  ['board', '#ff4a26', '#1b0803', '#fff', 'The truth doesn’t round.', 'We take numbers people print and work them out again in fractions, like you would with a pencil. Top is theirs. Bottom is ours.', [['The paper', '25021196', 1], [`All ${many('Paper')} papers`, 'papers.html']]],
+  ['world', '#060d18', '#fff', '#ffd58a', 'Exact science. No limits.', 'An independent research laboratory. One method runs through all of it: certified algebra, exact checks.', [[`All ${many('Paper')} papers`, 'papers.html', 1], ['The book', '24817879', 1], ['How we check', 'method.html', 1]]],
+  ['board', '#ff4a26', '#1b0803', '#fff', 'What was printed. What it works out to.', 'We take published numbers and work them out again in exact fractions. Top is theirs. Bottom is ours.', [['The paper', '25021196', 1], [`All ${many('Paper')} papers`, 'papers.html']]],
   ['apophis', '#17255c', '#fff', '#ffd23f', 'Put the asteroid at 20,000 miles.', 'That’s about how high Apophis goes by on 13 April 2029. The screen only talks in km. Drag it to where it belongs.', [['Checking NASA in 3D', '25513013'], ['The paper', '25021196']]],
   ['lemma', '#0a0d15', '#e8ecf4', '#5fc8ff', 'This AI is 99% sure. She’s wrong. Teach her.', 'Lemma is an AI assistant. She answers fast, sounds certain, and does exactly what you tell her. So be careful.', [['Teach Lemma ten things', 'teach.html']]],
   ['noise', '#3a00ff', '#fff', '#c6ff00', 'Zoom in. Watch your computer start to lie.', 'That curve touches the floor one time. Your phone rounds off every step, so get in close enough and it starts seeing things.', [['How we do it', 'method.html'], ['The study', '25026184']]],
@@ -32,7 +33,7 @@ const bar = (cur) => `<header class="bar"><a class="name" href="index.html">Loia
 const head = (title, desc, search) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${title}</title>
 <meta name="claude:search" content="${esc(search)}">
-<meta name="description" content="${esc(desc)}"><meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="${SITE}assets/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="${esc(desc)}"><meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="${SITE}assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ff4a26"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchOrganization","name":"Loia Labs LLC","url":"${SITE}","logo":"${SITE}assets/icon.svg","email":"research@loialabs.com","address":{"@type":"PostalAddress","addressRegion":"NC","addressCountry":"US"},"sameAs":["https://x.com/loialabsllc","https://github.com/LoiaLabsLLC"]}</script>
 <!-- Made by Loia Labs LLC -->
@@ -54,6 +55,7 @@ if (require.main === module) {
 html{scroll-snap-type:y mandatory;background:#111}html.calm{scroll-snap-type:none}
 .card{position:relative;height:100vh;height:100svh;min-height:560px;scroll-snap-align:start;scroll-snap-stop:always;background:var(--bg);color:var(--ink);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(76px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .card canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#world{background:#060d18 url(assets/world-tall.jpg) 50% 12%/cover}#world .top{text-shadow:0 1px 18px #02060c}#world .btn:not(.two){background:#fff;color:#06121f}@media(min-aspect-ratio:1/1){#world{background-image:url(assets/world-wide.jpg);background-position:70% 60%}}
 .top,.low{position:relative;pointer-events:none}.low a,.low button{pointer-events:auto}
 .card h1,.card h2{font-size:clamp(36px,min(11.4vw,7.2svh),68px);max-width:14ch}
 .line{margin-top:10px;font-size:clamp(15px,4.1vw,18px);line-height:1.38;max-width:44ch}
@@ -76,7 +78,7 @@ html{scroll-snap-type:y mandatory;background:#111}html.calm{scroll-snap-type:non
 @media(min-width:860px){#sea .low,#stone .low,#sea .btn.two,#stone .btn.two{color:var(--ink)}.rail{left:auto;right:22px;top:50%;bottom:auto;transform:translateY(-62%);grid-auto-flow:row;grid-auto-columns:auto;gap:0}.rail a{width:34px;height:clamp(18px,3.4vh,28px);justify-items:end}.rail i{width:16px;height:6px}.rail a[aria-current] i{width:34px;height:10px}.low{padding-right:0}.card{grid-template-columns:minmax(330px,40%) minmax(0,1fr);grid-template-rows:minmax(0,1.1fr) minmax(0,1fr);padding:86px 84px 44px max(4vw,32px);column-gap:3vw}.top{align-self:end}.toy{grid-column:2;grid-row:1/3;margin:0}.low{align-self:start;margin-top:22px}.card h1,.card h2{font-size:clamp(42px,min(4.7vw,9svh),88px);max-width:15ch}.line{font-size:20px;margin-top:18px}.quiz{margin:auto}}
 @media(max-height:640px) and (max-width:859px){.note{min-height:0}.line{font-size:14.5px}}
 </style></head><body>`;
-  const html = head('Loia Labs', 'The truth doesn’t round. Twenty-two toys you can play with, each one a real result, one very confident AI, and the papers behind them.', 'The home page of Loia Labs, a small research lab that checks published numbers with exact arithmetic. You swipe through twenty-two full-screen toys in bold flat colours: an asteroid to place, an orbit to brake in, a clay receipt to add up, a sea to raise. Like a short-video feed made of science toys.') + css + `
+  const html = head('Loia Labs', 'Exact science. No limits. An independent research laboratory. One method runs through all of it: certified algebra, exact checks.', 'The home page of Loia Labs, an independent research laboratory in North Carolina. One method runs through all of its work: certified algebra, exact checks. Papers, code and hands-on demonstrations are all here.') + css + `
 ${bar('')}
 <main>
 ${cards}
