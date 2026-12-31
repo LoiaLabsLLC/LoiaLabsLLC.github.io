@@ -16,7 +16,7 @@ const C = [
   ['lens', '#060606', '#fff', '#ff9f1c', 'Hide a galaxy behind the Sun.', 'Its light bends round both sides to get to you. Line it up just right and it turns into a ring.', [['Deep space in 3D', '25513518'], ['The paper', '25026307']]],
   ['sea', '#8fdcff', '#04263a', '#e08a3c', 'Pull the sea up. Watch the doors shut.', 'In the Ice Age you could walk to America. Then the water came up and the ways in closed, one after the other.', [['The missing land in 3D', '25673606'], ['The paper', '25731655']]],
   ['ghost', '#0c6464', '#eafff7', '#ffb703', 'Sail to an island. Any island.', 'Captains steered by 20 islands and rocks that were never there. It’s in their logbooks. See if you can land on one.', [['Lost cargo in 3D', '25636383'], ['The paper', '25730801']]],
-  ['lima', '#7a0f1f', '#ffe9b8', '#ffc72e', 'This gold statue can’t exist.', 'Seven feet, solid gold, 780 pounds. That’s how print describes the star of the Treasure of Lima. Can you make the scale agree?', [['More treasure', '25636383'], ['The lost cargo paper', '25730801']]],
+  ['lima', '#050d13', '#f3e3bd', '#ffc861', 'They gave you Lima’s gold. Now run.', 'It’s 1820 and you’re Captain Thompson. Drag the lantern, find three things in the dark, then play the story.', [['Play the story', 'captain.html'], ['More sea stories in 3D', '25636383']]],
   ['stone', '#ff8a00', '#240c00', '#fff', 'Hot rain in two minutes? Nothing lands before four.', 'One paper has glowing rain on Colorado 2 to 3 minutes after the dinosaurs’ asteroid hit. Drop the stone and hold a watch on it.', [['The last dinosaurs in 3D', '25673476'], ['The paper', '25674194']]],
   ['star', '#2c1440', '#ffe8a3', '#ff9d5c', 'Two planets met three times. The year was 7 BC.', 'It’s one old answer to the Star of Bethlehem. Those are the real orbits. Swipe through the year, or let it run.', [['The star in 3D', '25609923'], ['The paper', '24833270']]],
   ['cube', '#f3efe4', '#111', '#e5122e', 'It always breaks at the same corner.', 'Six knobs, and 63 ways to turn some of them down. We proved which one gives way first, so one test answers for all 63.', [['The cube in 3D', '25559413'], ['The proof', '24517068']]],
@@ -41,12 +41,12 @@ const foot = `<footer class="foot"><div><p><b>Loia Labs LLC</b><br>A small indep
 module.exports = { bar, head, foot, DP, SITE };
 if (require.main === module) {
   fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
-  fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'teach.html', 'light.html', 'library.html', 'method.html', 'contact.html'].map((u) => `<url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'captain.html', 'teach.html', 'light.html', 'library.html', 'method.html', 'contact.html'].map((u) => `<url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   const cards = C.map(([id, bg, ink, pop, h, p, L], i) => `<section class="card" id="${id}" style="--bg:${bg};--ink:${ink};--pop:${pop}" data-toy="${id}" data-more="${L.slice(MATH[id] ? 1 : 9).map(([t, u]) => t + '|' + href(u)).join('~')}" aria-label="${esc(h)}">
 <canvas aria-hidden="true"></canvas>
 <div class="top">${i ? `<h2>${esc(h)}</h2>` : `<h1>${esc(h)}</h1>`}<p class="line">${esc(p)}</p></div>
 <div class="toy"></div>
-<div class="low"><p class="read" role="status"></p><p class="note"></p><div class="tools"></div><div class="go">${MATH[id] ? '<button class="how">Show the math</button>' : ''}${(MATH[id] ? L.slice(0, 1) : L).map(([t, u, k], j) => `<a class="btn${j || MATH[id] ? ' two' : ''}" href="${href(u)}"${k ? ' data-link' : ''}${t === 'castlink.fish' ? ' style="background:#0c1617;box-shadow:none;padding:0 6px;border-radius:14px;overflow:hidden"><img src="assets/castlink-small.webp" width="113" height="46" alt="Castlink, at castlink.fish"></a>' : `>${esc(t)}</a>`}`).join('')}</div></div>
+<div class="low"><p class="read" role="status"></p><p class="note"></p><div class="tools"></div><div class="go">${MATH[id] ? '<button class="how">Show the math</button>' : ''}${(MATH[id] ? L.slice(0, 1) : L).map(([t, u, k], j) => `<a class="btn${j || MATH[id] ? ' two' : ''}" href="${href(u)}"${k ? ' data-link' : ''}${t === 'Play the story' ? ' style="background:var(--pop);color:#241204;box-shadow:none;order:-1"' : ''}${t === 'castlink.fish' ? ' style="background:#0c1617;box-shadow:none;padding:0 6px;border-radius:14px;overflow:hidden"><img src="assets/castlink-small.webp" width="113" height="46" alt="Castlink, at castlink.fish"></a>' : `>${esc(t)}</a>`}`).join('')}</div></div>
 </section>`).join('\n');
   const css = `<style>
 html{scroll-snap-type:y mandatory;background:#111}html.calm{scroll-snap-type:none}
@@ -87,6 +87,7 @@ ${cards}
 <script src="assets/math.js"></script>
 <script src="assets/lessons.js"></script>
 <script src="assets/lemma.js"></script>
+<script src="assets/ship.js"></script>
 <script src="assets/toys.js"></script>
 <script src="assets/loop.js"></script>
 </body></html>

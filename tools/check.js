@@ -2,7 +2,7 @@
 // licence terms are in the LICENSE of the record that carries it.
 // node tools/check.js   // every claim in the sheets must hold, and must fail once one digit in it is changed
 const E = require('../assets/exact.js'), M = require('../assets/math.js'); let n = 0, bad = 0, mut = 0, slip = [];
-for (const [id, e] of Object.entries(M)) for (const [j, d] of (Array.isArray(e) ? e : [e]).entries()) for (const [w, q] of d.s) { if (!q) continue; n++; let r; try { r = E.check(q); } catch (x) { r = { ok: x.message }; } if (r.ok !== true) { bad++; console.log('FAILS', id, j, q, r.ok, r.sides?.map((v) => E.decimal(v, 9)).join(' | ')); }
+for (const [id, e] of Object.entries({ ...M, ...Object.fromEntries(require('../assets/pencil.js').map((q) => ['story ' + q.id, q])) })) for (const [j, d] of (Array.isArray(e) ? e : [e]).entries()) for (const [w, q] of d.s) { if (!q) continue; n++; let r; try { r = E.check(q); } catch (x) { r = { ok: x.message }; } if (r.ok !== true) { bad++; console.log('FAILS', id, j, q, r.ok, r.sides?.map((v) => E.decimal(v, 9)).join(' | ')); }
   let caught = 0, tries = 0; for (let i = 0; i < q.length; i++) if (/\d/.test(q[i])) { const m = q.slice(0, i) + ((+q[i] + 5) % 10) + q.slice(i + 1); tries++; try { if (E.check(m).ok !== true) caught++; } catch { caught++; } } mut += caught > 0; if (!caught) slip.push(id + ': ' + q); }
 console.log(`${n - bad} of ${n} claims hold; ${mut} of ${n} can fail when a digit is changed`, slip);
 if (bad || slip.length) process.exit(1);

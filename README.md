@@ -5,6 +5,7 @@ The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html
 | Page | What it is |
 |---|---|
 | index.html | Twenty-two toys and an AI assistant named Lemma, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
+| captain.html | The Captain Who Ran: six scenes to play on the Treasure of Lima. After each one, what is on record and what is only told. Its sums are in `assets/pencil.js`, its drawings in `assets/ship.js`, its scenes in `assets/captain.js`; `node tools/captain.js` writes the page |
 | teach.html | Teach Lemma: ten lessons where the reader is the teacher, with worksheets to print |
 | light.html | The Light Lab: seven camera tricks for a phone |
 | library.html | Every paper, 3D page and code record, searchable |
@@ -37,4 +38,4 @@ The Castlink name and logo (`assets/castlink.webp`, `assets/castlink-small.webp`
 
 ## Web address
 
-`SITE` in `tools/make.js` is the one place the address is written. Change it when the domain is connected, then run `node tools/make.js && node tools/pages.js`.
+`SITE` in `tools/make.js` is the one place the address is written. Change it when the domain is connected, then run `node tools/make.js && node tools/captain.js && node tools/pages.js`.
