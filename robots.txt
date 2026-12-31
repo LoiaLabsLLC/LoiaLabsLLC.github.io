@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://loialabsllc.github.io/sitemap.xml

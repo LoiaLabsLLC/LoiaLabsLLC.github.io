@@ -1,0 +1,40 @@
+# Loia Labs website
+
+The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html and it runs. Nothing to install or build.
+
+| Page | What it is |
+|---|---|
+| index.html | Twenty-one toys and an AI assistant named Lemma, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
+| teach.html | Teach Lemma: ten lessons where the reader is the teacher, with worksheets to print |
+| light.html | The Light Lab: seven camera tricks for a phone |
+| library.html | Every paper, 3D page and code record, searchable |
+| method.html | Certified algebra, the exact checker, the tests, the book |
+| contact.html | Work with us, fund us, and Castlink |
+
+## Changing it
+
+- Words on the toys: `tools/make.js`, then `node tools/make.js`
+- Words on the other pages: `tools/pages.js`, then `node tools/pages.js`
+- Lemma's lessons: `assets/lessons.js`, then `node tools/check.js`. Each page must hold exactly one wrong line.
+- Sums under the toys: `assets/math.js`, then `node tools/check.js`. It fails if one sum is wrong, or if a sum could not fail.
+- The library refreshes itself every Monday from the DepositPages list (`tools/refresh.py`).
+
+## Lemma
+
+`assets/lemma.js` draws the face, its peel, the ten electrodes and the beams by sums alone; the face is invented; there is no photo, no real person and no library. Nothing Lemma says is generated. Touch the glass or the neck and she burns a smile into the page, which heals. Put her right and she burns the wrong answers out. "No lasers", calm mode, and a device set to reduce motion all skip the show and keep the result. Enter fires, P peels.
+
+## Privacy
+
+No trackers and no cookies. The camera tools work on the phone itself and send nothing. The browser keeps three notes for the reader alone: calm mode, which toys are finished, and Lemma's version.
+
+## Credit
+
+Made by Loia Labs LLC. Licence: MIT, in LICENSE. The fonts, Anton, DM Sans and Nothing You Could Do, carry their own open licences in assets/fonts.
+
+## Castlink
+
+The Castlink name and logo (`assets/castlink.webp`, `assets/castlink-small.webp`) are not covered by the MIT licence.
+
+## Web address
+
+`SITE` in `tools/make.js` is the one place the address is written. Change it when the domain is connected, then run `node tools/make.js && node tools/pages.js`.

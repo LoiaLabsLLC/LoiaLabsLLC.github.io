@@ -1,0 +1,22 @@
+# Made by Loia Labs LLC. Licence: MIT, in LICENSE.
+# Every Monday, after DepositPages has rebuilt itself: take its new list of records, remake the pages, keep them if anything changed.
+name: Refresh the library
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 14 * * 1"
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          python3 -I tools/refresh.py
+          node tools/make.js && node tools/pages.js && node tools/check.js
+      - run: |
+          git config user.name "loia-labs-refresh"
+          git config user.email "support@loialabs.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Library refreshed from the record list" && git push)
