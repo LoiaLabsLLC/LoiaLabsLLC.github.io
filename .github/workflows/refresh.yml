@@ -3,6 +3,9 @@
 name: Refresh the library
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/refresh.py"]
   schedule:
     - cron: "17 14 * * 1"
 permissions:
@@ -18,5 +21,6 @@ jobs:
       - run: |
           git config user.name "loia-labs-refresh"
           git config user.email "support@loialabs.com"
+          find . -type f ! -path './.git/*' ! -name SHA256SUMS.txt | sed 's|^\./||' | sort | xargs sha256sum > SHA256SUMS.txt
           git add -A
           git diff --cached --quiet || (git commit -m "Library refreshed from the record list" && git push)
