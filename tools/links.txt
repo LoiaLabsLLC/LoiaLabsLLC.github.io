@@ -1,0 +1,112 @@
+112 records at Zenodo. What one tap opens, by record number:
+25737462 3D: accounts_3d.html (1 pages)
+25513013 3D: checking_nasa_3d.html (1 pages)
+25557934 3D: ancients_3d.html (1 pages)
+25513518 3D: deep_space_3d.html (1 pages)
+25567872 3D: driving_in_space_3d.html (1 pages)
+25636383 3D: cargo_3d.html (1 pages)
+25561235 3D: physics_3d.html (1 pages)
+25607918 3D: rocket_limits_3d.html (1 pages)
+25673476 3D: last_dinosaurs_3d.html (1 pages)
+25673606 3D: missing_land_3d.html (1 pages)
+25559413 3D: cube_3d.html (1 pages)
+25609923 3D: star_3d.html (1 pages)
+25513060 3D: p1_p16_3d.html (1 pages)
+24761104 Paper: F3_EventualTP2_Lean4_Paper_v7.pdf 0.3 MB | None | None
+23827461 Paper: Six_Variable_Dumont_Foata_v7.pdf 1.0 MB | None | None
+23489287 Paper: asymptotics_note_v4_42ac618cc7c5fe93.pdf 0.7 MB | None | None
+24934381 Paper: Bridging_the_Tech_Gap.pdf 2.2 MB | None | None
+23891157 Paper: NO PDF, link to the record. Files: c_engine_results_k21_51.zip
+25021278 Paper: Census_Air_Import_Audit.pdf 2.7 MB | None | None
+23325628 Paper: centered_inverse_binomial_moments_v2.pdf 0.2 MB | None | None
+24941836 Paper: Certificates_as_Data.pdf 0.3 MB | None | None
+24817879 Paper: Certified_Algebra_Exact_Checks_from_Pencil_to_AI.pdf 7.2 MB | None | None
+25021196 Paper: Checking_NASA_v2.pdf 17 MB | None | None
+24941932 Paper: Checking_Published_Numbers_exactly.pdf 0.4 MB | None | None
+24520617 Paper: Checking_the_Ancients.pdf 1.0 MB | None | None
+25738023 Paper: checking_the_clerks.pdf 1.5 MB | None | None
+25674194 Paper: checking_the_last_dinosaurs.pdf 6.9 MB | None | None
+25730801 Paper: checking_the_lost_cargo.pdf 6.8 MB | None | None
+25731655 Paper: checking_the_missing_land.pdf 4.7 MB | None | None
+24519754 Paper: Checking_the_Palomar_transients.pdf 0.5 MB | None | None
+24833270 Paper: Checking_the_Patterns_v2.pdf 0.5 MB | None | None
+24760978 Paper: Rocket_Dispersion_Lean4_Paper_v5.pdf 0.3 MB | None | None
+24534520 Paper: BIPZ_Free_Umbral_Infinite_Divisibility_Note.pdf 0.1 MB | None | None
+24342236 Paper: paper3_v5_41d290ed615a5f14.pdf 0.5 MB | None | None
+25026307 Paper: Deep_Space_SGL_Technical_Specification_v3.pdf 3.2 MB | None | None
+24825037 Paper: Exact_Algebra_in_Place_of_Calculus.pdf 0.3 MB | None | None
+25026184 Paper: Exact_Checks_Against_Floating_Point_Tools.pdf 0.7 MB | None | None
+24540314 Paper: Certified_Boolean_Synthesis_and_Hardware_Verification_v4 (1).pdf 1.0 MB | None | None | of 3: Exact_Rational_Tri_Mode_Systolic_RNS_Hardware_Accelerator_M1_M3.pdf, Verified_Engines_and_Hardware_Catalog_Specs.pdf
+24409973 Paper: m6g.pdf 0.4 MB | None | None
+24534895 Paper: UPPR_Analytical_Proofs_rev2.pdf 0.4 MB | None | None | of 2: Cross_Domain_Technical_Note_v10.pdf
+25706819 Paper: fireballs_that_fly_upward.pdf 0.8 MB | None | None
+24517537 Paper: geo.pdf 0.3 MB | None | None
+24410975 Paper: franel_note.pdf 0.2 MB | None | None
+24424875 Paper: lemmaL_paper_v2_2bada83e44a78ed8.pdf 0.5 MB | None | None
+24863402 Paper: Hagihara_Example_3_7_below_alpha.pdf 0.3 MB | None | None
+24421504 Paper: zeta2_v2_f64e65f389be8413.pdf 0.6 MB | None | None
+24332238 Paper: hankel_column_weights_v2.pdf 0.7 MB | None | None
+24659996 Paper: How Surprising Is a Match The Look-Elsewhere Count for 137, Worked by Hand.pdf 0.2 MB | None | None
+24410465 Paper: lawb_paper.pdf 0.7 MB | None | None
+24659634 Paper: Magnet Motors Why a Closed Loop Does No Work, Worked by Hand.pdf 0.2 MB | None | None
+24423913 Paper: thresholds_v2_2026-12-04.pdf 2.1 MB | None | None
+24886914 Paper: Reusing_a_Winternitz_key.pdf 0.7 MB | None | None
+24816136 Paper: physics_without_calculus.pdf 0.1 MB | None | None
+24760865 Paper: PropCert_Paper_v1.pdf 0.6 MB | None | None
+24658318 Paper: Proteins and Peptides Under Exact Checks Codon Counts, Levinthal's Number and th.pdf 0.5 MB | None | None
+24654776 Paper: jtp1_paper_v7.pdf 0.2 MB | None | None
+24660173 Paper: Radiation Pressure in a Closed Cavity Worked by Hand.pdf 0.1 MB | None | None
+24657128 Paper: The AES S-box Needs Exactly 221 Product Terms A Proof Checked Without a Solver.pdf 0.5 MB | None | None
+24331815 Paper: apery_classification_v2_98730236d807f67a.pdf 0.5 MB | None | None
+24656901 Paper: The Dumont–Foata Shift Identity Holds for Every n A Proof Worked by Hand.pdf 0.5 MB | None | None
+24517068 Paper: cube_v2_2026-12-04.pdf 0.5 MB | None | None
+24657290 Paper: The Periodic Table Under Exact Checks Shell Counts, the Filling Rule and the 137.pdf 0.5 MB | None | None
+24455421 Paper: franel.pdf 0.4 MB | None | None
+25706700 Paper: cliwoc_words_and_numbers.pdf 0.7 MB | None | None
+25423837 Paper: Unified_Space_Chemistry_Master_Dossier_v6.pdf 3.1 MB | None | None
+24950426 Paper: NO PDF, link to the record. Files: Lean_Closing_Record_code.zip
+24950484 Paper: What_is_checked_in_Lean_4.pdf 0.3 MB | None | None
+24659344 Paper: Proteins and Peptides Under Exact Checks Codon Counts, Levinthal's Number and th.pdf 0.5 MB | None | None
+24900833 Code: record 24900834
+24934315 Code: record 24934316
+25021240 Code: record 25021241
+24941622 Code: record 24941623
+24817918 Code: record 24900915
+25026281 Code: record 25026282
+25423742 Code: record 25423743
+25737828 Code: record 25737829
+25674462 Code: record 25674463
+25731088 Code: record 25731089
+25731569 Code: record 25731570
+25021132 Code: record 25095968
+24942003 Code: record 24942004
+24520554 Code: record 24836547
+24520237 Code: record 24841142
+24836694 Code: record 25394615
+24431533 Code: record 24431534
+24650544 Code: record 24650545
+24517464 Code: record 24517465
+24513867 Code: record 24513868
+24342487 Code: record 24431171
+24831545 Code: record 24946025
+24945694 Code: record 24945695
+25026210 Code: record 25026211
+24409917 Code: record 24409918
+24410967 Code: record 24410968
+24424691 Code: record 24429363
+24863384 Code: record 24941369
+24421334 Code: record 24423187
+24332211 Code: record 25563222
+24426088 Code: record 24426089
+24410456 Code: record 24410457
+24761069 Code: record 24761070
+24760949 Code: record 24760950
+24423810 Code: record 24423811
+24886922 Code: record 24891742
+24816710 Code: record 24816711
+24760790 Code: record 24760791
+24331681 Code: record 24331682
+24455300 Code: record 24455301
+24536679 Code: record 24536680
+24534464 Code: record 24534465
+24654975 Code: record 24654976
