@@ -99,7 +99,6 @@ out('contact.html', head('Work with Loia Labs', 'A research lab that checks publ
 ${bar('contact')}
 <main><div class="page"><h1>Put us on the number that has to be right</h1><p class="lead">A report before it goes out. A safety limit. A proof an AI wrote. You get the answer and every step, so you can check us.</p><p class="lead">We’re a research lab first. We take on a few outside projects, for agencies, universities and established companies.</p><div class="go2"><a class="btn" href="mailto:joshua@loialabs.com?subject=Work%20for%20Loia%20Labs">Email joshua@loialabs.com</a><a class="btn two" href="https://x.com/loialabsllc">@loialabsllc on X</a></div></div>
 <section class="b" style="--bg:#17255c;--ink:#fff"><h2>Who has answered our mail</h2><p class="intro">We check public pages and write to their owners. These wrote back or fixed it. None of them endorses us.</p><ul class="ans">
-<li><b>NASA</b><span>Its Apophis page had 36,000 km beside 20,000 miles. Corrected the same day.</span></li>
 <li><b>Jet Propulsion Laboratory</b><span>A table gave a Europa Clipper file the year 2026 instead of 2025. Fixed.</span></li>
 <li><b>NASA Exoplanet Archive</b><span>Two nearby stars stood 2.2 and 1.6 times too far away. Confirmed.</span></li>
 <li><b>US Geological Survey</b><span>In a copy of its mines table, 36 deposits in Peru had lost their minus signs and stood in the Arabian Sea. Passed to the team that keeps it.</span></li>
