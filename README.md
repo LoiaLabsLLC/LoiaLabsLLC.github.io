@@ -4,7 +4,7 @@ The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html
 
 | Page | What it is |
 |---|---|
-| index.html | Twenty-one toys and an AI assistant named Lemma, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
+| index.html | Twenty-two toys and an AI assistant named Lemma, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
 | teach.html | Teach Lemma: ten lessons where the reader is the teacher, with worksheets to print |
 | light.html | The Light Lab: seven camera tricks for a phone |
 | library.html | Every paper, 3D page and code record, searchable |
