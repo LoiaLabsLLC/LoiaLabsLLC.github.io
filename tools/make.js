@@ -2,7 +2,7 @@
 // licence terms are in the LICENSE of the record that carries it.
 // node tools/make.js   writes index.html from the cards below. The words stand in the page itself, so it reads without any script.
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'), DP = 'https://loialabs.com/depositpages/', SITE = 'https://loialabs.com/', // the one place the address is written; the file CNAME holds it for GitHub
-  MATH = require('../assets/math.js'), RECORDS = new Function(fs.readFileSync(path.join(__dirname, '../assets/records.js'), 'utf8') + ';return RECORDS')(), many = (k) => RECORDS.filter((r) => r.k === k).length;
+  MATH = require('../assets/math.js'), RECORDS = new Function(fs.readFileSync(path.join(__dirname, '../assets/records.js'), 'utf8') + ';return RECORDS')(), many = (k) => RECORDS.filter((r) => r.k === k).length, REC = Object.fromEntries(RECORDS.map((r) => [r.id, r])), to = (id) => { if (!REC[id]?.u) throw new Error('no direct link for ' + id); return REC[id].u; }; // one tap: the PDF, the 3D page itself, or the record
 const C = [
   ['board', '#ff4a26', '#1b0803', '#fff', 'Everybody copies the number. We check it.', 'We take numbers people print and work them out again in fractions, the way you’d do it with a pencil. Top is what they printed. Bottom is what we got.', [['The paper', '25021196', 1], [`All ${many('Paper')} papers`, 'papers.html']]],
   ['apophis', '#17255c', '#fff', '#ffd23f', 'Put the asteroid at 20,000 miles.', 'NASA’s page said that was 36,000 km. We wrote to them and they fixed it the same day. Drag it to where it belongs.', [['Checking NASA in 3D', '25513013'], ['The paper', '25021196']]],
@@ -27,7 +27,7 @@ const C = [
   ['quiz', '#ff9db5', '#3a0015', '#fff', 'Five numbers. Four fooled somebody.', 'You get one try at each.', [['How we check', 'method.html']]],
   ['wall', '#1a49d6', '#fff', '#ffd23f', 'Every brick is a piece of our work.', 'White is papers, yellow is 3D, blue is code. Tap one.', [['Open this one', 'papers.html', 1], [`All ${many('Paper')} papers`, 'papers.html']]],
   ['yours', '#ff4a26', '#1b0803', '#fff', 'Got a number that has to be right?', 'Send it over. You can try it here first. This box works in whole numbers and doesn’t round.', [['Work with us', 'contact.html'], ['Write to us', 'mailto:joshua@loialabs.com']]]];
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), href = (u) => (/^\d+$/.test(u) ? DP + u + '/' : u);
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), href = (u) => (/^\d+$/.test(u) ? to(u) : u);
 const bar = (cur) => `<header class="bar"><a class="name" href="index.html">Loia Labs</a><nav aria-label="Site">${[['papers', 'Papers'], ['teach', 'Teach'], ['light', '<span class="w">Light&nbsp;</span>Lab'], ['method', 'Method']].map(([p, t]) => `<a${p === 'papers' ? ' class="pap"' : ''} href="${p}.html"${cur === p ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="hire" href="contact.html"${cur === 'contact' ? ' aria-current="page"' : ''}>Contact</a></nav></header>`;
 const head = (title, desc, search) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${title}</title>
@@ -38,7 +38,7 @@ const head = (title, desc, search) => `<!doctype html>
 <!-- Made by Loia Labs LLC -->
 `;
 const foot = `<footer class="foot"><div><p><b>Loia Labs LLC</b><br>A small independent lab in North Carolina.</p><p><a href="papers.html">All ${many('Paper')} papers</a><br><a href="papers.html#3d">${many('3D')} pages in 3D</a><br><a href="papers.html#code">${many('Code')} code and data records</a><br><a href="method.html">How we check</a></p><p>Projects, grants, partners<br><a href="mailto:joshua@loialabs.com">joshua@loialabs.com</a></p><p>Research and corrections<br><a href="mailto:research@loialabs.com">research@loialabs.com</a></p><p>Help with our tools<br><a href="mailto:support@loialabs.com">support@loialabs.com</a></p><p><a href="https://x.com/loialabsllc">@loialabsllc on X</a><br><a href="https://github.com/LoiaLabsLLC">Code on GitHub</a></p><p><a href="https://castlink.fish">Castlink™</a><br>Our fishing app. Not open yet.</p></div></footer>`;
-module.exports = { bar, head, foot, DP, SITE, RECORDS, many };
+module.exports = { bar, head, foot, DP, SITE, RECORDS, many, to };
 // on a card the paper comes first, in plain sight; the full names of all its links stand under the pencil work
 const READ = { 'The paper': 'Read the paper', 'The study': 'Read the study', 'The proof': 'Read the proof', 'The book': 'Read the book', 'The dossier': 'Read the dossier' }, tidy = (L) => [...L].sort((a, b) => !!READ[b[0]] - !!READ[a[0]]).map(([t, u, k]) => [READ[t] || t.replace(/^More .* in 3D$/, 'More in 3D').replace(/^(?!More ).* in 3D$/, 'See it in 3D'), u, k, t]);
 if (require.main === module) {

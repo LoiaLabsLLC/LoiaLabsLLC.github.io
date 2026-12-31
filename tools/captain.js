@@ -1,7 +1,7 @@
 // Made by Loia Labs LLC. Credit line only: no copyright claim is made in this file;
 // licence terms are in the LICENSE of the record that carries it.
 // node tools/captain.js   writes captain.html, the story of Captain Thompson, to be played
-const fs = require('fs'), path = require('path'), { head, DP } = require('./make.js');
+const fs = require('fs'), path = require('path'), { head, to } = require('./make.js');
 const css = `<style>
 @font-face{font-family:Cardo;src:url(assets/fonts/cardo-regular.woff) format("woff");font-display:swap}@font-face{font-family:Cardo;font-weight:700;src:url(assets/fonts/cardo-bold.woff) format("woff");font-display:swap}@font-face{font-family:Cardo;font-style:italic;src:url(assets/fonts/cardo-italic.woff) format("woff");font-display:swap}
 html,body{height:100%;background:#04090d;color:#f1e4c6;overscroll-behavior:none}body{font:400 19px/1.45 Cardo,Georgia,serif;overflow:hidden}
@@ -29,7 +29,7 @@ const body = `<canvas id="sea" aria-hidden="true"></canvas><canvas id="act" role
 <div><dt>Six gold coins</dt><dd>is what August Gissler had to show for living there, on and off, from 1889 to 1908.</dd></div>
 <div><dt>One president</dt><dd>stopped by three times. Franklin Roosevelt came for the fishing.</dd></div>
 <div><dt>The golden Madonna</dt><dd>is printed as seven feet tall, solid gold and 780 pounds. We did the sum. In solid gold she’d weigh over 5,000.</dd></div></dl>
-<div class="row"><button class="btn" id="again">Play it again</button><button class="btn two" id="sums">See the pencil work</button><a class="btn two" href="${DP}25636383/">More true sea stories in 3D</a><a class="btn two" href="papers.html">Read our papers</a><a class="btn two" href="index.html#lima">Back to the toys</a></div>
+<div class="row"><button class="btn" id="again">Play it again</button><button class="btn two" id="sums">See the pencil work</button><a class="btn two" href="${to('25636383')}">More true sea stories in 3D</a><a class="btn two" href="papers.html">Read our papers</a><a class="btn two" href="index.html#lima">Back to the toys</a></div>
 <p class="src">Where this comes from: T. Cochrane, <i>Narrative of Services in the Liberation of Chili, Peru and Brazil</i> (<a href="https://www.gutenberg.org/ebooks/14914">free to read</a>). The tale as told by <a href="https://www.pbs.org/wgbh/nova/sharks/island/legends2.html">NOVA</a> and <a href="https://www.nationalgeographic.com/history/article/treasure-of-lima-lost-gold-cocos-island">National Geographic</a>. Wikipedia for San Martín’s landing, the frigate Esmeralda, Cocos Island and Gissler. The Tico Times for Roosevelt. The course and the statue’s weight are our own sums. Ships, chart and people are drawn by hand in code, so they show the kind of thing and no real portrait. Lettering: Cardo, by David J. Perry.</p></section></main>
 <noscript><p style="position:relative;z-index:9;padding:90px 20px">This one needs scripts turned on. The tale: in 1820, they say, Captain Thompson ran off with Lima’s treasure and buried it on Cocos Island. No record of him has been found.</p></noscript>
 <script src="assets/exact.js"></script><script src="assets/pencil.js"></script><script src="assets/ship.js"></script><script src="assets/captain.js"></script></body></html>`;

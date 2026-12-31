@@ -16,7 +16,7 @@ MINE = '25567873'                                   # any one of our records; Ze
 def ask(url, head=None, tries=5):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'LoiaLabs-site/1.0', **(head or {})}), timeout=120) as q: return dict(q.headers), q.read(64) if head else json.load(q)
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'LoiaLabs-site/1.0', **(head or {})}), timeout=120) as q: return {k.lower(): v for k, v in q.headers.items()}, q.read(64) if head else json.load(q)
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503, 504) or i == tries - 1: raise
         except urllib.error.URLError:
@@ -29,11 +29,12 @@ def zenodo():
         h = ask(API + '?' + urllib.parse.urlencode({'q': f'owners:{int(o)}', 'size': 25, 'page': page, 'sort': 'mostrecent'}))[1]['hits']
         for q in h['hits']:
             F = q.get('files') or []; F = F if isinstance(F, list) else list((F.get('entries') or {}).values())
-            out.setdefault(str(q.get('conceptrecid') or q['id']), (str(q['id']), [(f.get('key') or f.get('filename'), int(f.get('size') or f.get('filesize') or 0)) for f in F]))
+            out.setdefault(str(q.get('conceptrecid') or q['id']), (str(q['id']), [(f.get('key') or f.get('filename'), int(f.get('size') or f.get('filesize') or 0), str(f.get('checksum') or '')) for f in F]))
         n += len(h['hits']); t = h['total']; t = t['value'] if isinstance(t, dict) else t
         if not h['hits'] or n >= t: return out
         page += 1; time.sleep(2)
-SIDE = re.compile(r'supplement|appendix|companion|readme|description|sheet|note|cover|v0|draft', re.I)
+SIDE = re.compile(r'supplement|appendix|companion|readme|description|sheet|cover|draft', re.I)
+PICK = {'24534895': 'Cross_Domain_Technical_Note'}   # records with more than one paper in them: the one the title names
 def direct(r, Z, test):
     """fills in u, the address one tap should open, and mb for a PDF; returns a line for the report"""
     if r['id'] not in Z: r['u'] = 'https://doi.org/10.5281/zenodo.' + r['id']; return 'NOT LISTED BY ZENODO, link by DOI'
@@ -44,12 +45,14 @@ def direct(r, Z, test):
         n = re.sub(r'[^A-Za-z0-9._-]', '_', L[0][0]); r['u'] = f"https://loialabs.com/depositpages/{r['id']}/" + urllib.parse.quote('page_' + n if n.lower() == 'index.html' else n)
         return f'{L[0][0]} ({len(L)} pages)'
     if r['k'] != 'Paper': return 'record ' + v
-    L = sorted((f for f in F if f[0].lower().endswith('.pdf')), key=lambda f: (bool(SIDE.search(f[0])), -f[1]))
+    L = sorted((f for f in F if f[0].lower().endswith('.pdf')), key=lambda f: (not f[0].startswith(PICK.get(r['id'], '\0')), bool(SIDE.search(f[0])), -f[1]))
     if not L: return 'NO PDF, link to the record. Files: ' + ', '.join(f[0] for f in F[:6])
-    u = f'{page}/files/{urllib.parse.quote(L[0][0])}'; how = ''
+    twin = [k for k, (_, G) in Z.items() if k != r['id'] and L[0][2] and any(f[2] == L[0][2] for f in G)]
+    if twin and int(min(twin)) < int(r['id']): return f'{L[0][0]} IS THE SAME FILE AS IN {twin}, link to the record'
+    u = f'{page}/files/{urllib.parse.quote(L[0][0])}'; how = f' | also in {twin}' if twin else ''
     if test:
-        try: h, b = ask(u, {'Range': 'bytes=0-63'}); ok = b[:5] == b'%PDF-'; how = ' | ' + str(h.get('Content-Type')) + ' | ' + str(h.get('Content-Disposition'))[:60]
-        except Exception as e: ok, how = False, f' | {e}'
+        try: h, b = ask(u, {'Range': 'bytes=0-63'}); ok = b[:5] == b'%PDF-'; how += ' | ' + str(h.get('content-type')) + ' | ' + str(h.get('content-disposition'))[:60]
+        except Exception as e: ok = False; how += f' | {e}'
         time.sleep(1.2)
         if not ok: return f'{L[0][0]} DID NOT OPEN, link to the record{how}'
     r['u'] = u; r['mb'] = max(.1, round(L[0][1] / 1e6, 1)) if L[0][1] < 1e7 else round(L[0][1] / 1e6); return f"{L[0][0]} {r['mb']} MB{how}" + (f" | of {len(L)}: " + ', '.join(f[0] for f in L[1:]) if len(L) > 1 else '')
