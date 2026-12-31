@@ -8,7 +8,7 @@ The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html
 | captain.html | The Captain Who Ran: six scenes to play on the Treasure of Lima. After each one, what is on record and what is only told. Its sums are in `assets/pencil.js`, its drawings in `assets/ship.js`, its scenes in `assets/captain.js`; `node tools/captain.js` writes the page |
 | teach.html | Teach Lemma: ten lessons where the reader is the teacher, with worksheets to print |
 | light.html | The Light Lab: seven camera tricks for a phone |
-| library.html | Every paper, 3D page and code record, searchable |
+| papers.html | The papers: where to start, then all of them by subject, searchable, with the 3D pages and code records. library.html is the old address and sends people on |
 | method.html | Certified algebra, the exact checker, the tests, the book |
 | contact.html | Work with us, fund us, and Castlink |
 
