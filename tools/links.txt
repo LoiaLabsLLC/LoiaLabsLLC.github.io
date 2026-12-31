@@ -12,61 +12,61 @@
 25559413 3D: cube_3d.html (1 pages)
 25609923 3D: star_3d.html (1 pages)
 25513060 3D: p1_p16_3d.html (1 pages)
-24761104 Paper: F3_EventualTP2_Lean4_Paper_v7.pdf 0.3 MB | None | None
-23827461 Paper: Six_Variable_Dumont_Foata_v7.pdf 1.0 MB | None | None
-23489287 Paper: asymptotics_note_v4_42ac618cc7c5fe93.pdf 0.7 MB | None | None
-24934381 Paper: Bridging_the_Tech_Gap.pdf 2.2 MB | None | None
+24761104 Paper: F3_EventualTP2_Lean4_Paper_v7.pdf 0.3 MB | application/octet-stream | attachment; filename=F3_EventualTP2_Lean4_Paper_v7.pdf
+23827461 Paper: Six_Variable_Dumont_Foata_v7.pdf 1.0 MB | application/octet-stream | attachment; filename=Six_Variable_Dumont_Foata_v7.pdf
+23489287 Paper: asymptotics_note_v4_42ac618cc7c5fe93.pdf 0.7 MB | application/octet-stream | attachment; filename=asymptotics_note_v4_42ac618cc7c5fe93.pd
+24934381 Paper: Bridging_the_Tech_Gap.pdf 2.2 MB | application/octet-stream | attachment; filename=Bridging_the_Tech_Gap.pdf
 23891157 Paper: NO PDF, link to the record. Files: c_engine_results_k21_51.zip
-25021278 Paper: Census_Air_Import_Audit.pdf 2.7 MB | None | None
-23325628 Paper: centered_inverse_binomial_moments_v2.pdf 0.2 MB | None | None
-24941836 Paper: Certificates_as_Data.pdf 0.3 MB | None | None
-24817879 Paper: Certified_Algebra_Exact_Checks_from_Pencil_to_AI.pdf 7.2 MB | None | None
-25021196 Paper: Checking_NASA_v2.pdf 17 MB | None | None
-24941932 Paper: Checking_Published_Numbers_exactly.pdf 0.4 MB | None | None
-24520617 Paper: Checking_the_Ancients.pdf 1.0 MB | None | None
-25738023 Paper: checking_the_clerks.pdf 1.5 MB | None | None
-25674194 Paper: checking_the_last_dinosaurs.pdf 6.9 MB | None | None
-25730801 Paper: checking_the_lost_cargo.pdf 6.8 MB | None | None
-25731655 Paper: checking_the_missing_land.pdf 4.7 MB | None | None
-24519754 Paper: Checking_the_Palomar_transients.pdf 0.5 MB | None | None
-24833270 Paper: Checking_the_Patterns_v2.pdf 0.5 MB | None | None
-24760978 Paper: Rocket_Dispersion_Lean4_Paper_v5.pdf 0.3 MB | None | None
-24534520 Paper: BIPZ_Free_Umbral_Infinite_Divisibility_Note.pdf 0.1 MB | None | None
-24342236 Paper: paper3_v5_41d290ed615a5f14.pdf 0.5 MB | None | None
-25026307 Paper: Deep_Space_SGL_Technical_Specification_v3.pdf 3.2 MB | None | None
-24825037 Paper: Exact_Algebra_in_Place_of_Calculus.pdf 0.3 MB | None | None
-25026184 Paper: Exact_Checks_Against_Floating_Point_Tools.pdf 0.7 MB | None | None
-24540314 Paper: Certified_Boolean_Synthesis_and_Hardware_Verification_v4 (1).pdf 1.0 MB | None | None | of 3: Exact_Rational_Tri_Mode_Systolic_RNS_Hardware_Accelerator_M1_M3.pdf, Verified_Engines_and_Hardware_Catalog_Specs.pdf
-24409973 Paper: m6g.pdf 0.4 MB | None | None
-24534895 Paper: UPPR_Analytical_Proofs_rev2.pdf 0.4 MB | None | None | of 2: Cross_Domain_Technical_Note_v10.pdf
-25706819 Paper: fireballs_that_fly_upward.pdf 0.8 MB | None | None
-24517537 Paper: geo.pdf 0.3 MB | None | None
-24410975 Paper: franel_note.pdf 0.2 MB | None | None
-24424875 Paper: lemmaL_paper_v2_2bada83e44a78ed8.pdf 0.5 MB | None | None
-24863402 Paper: Hagihara_Example_3_7_below_alpha.pdf 0.3 MB | None | None
-24421504 Paper: zeta2_v2_f64e65f389be8413.pdf 0.6 MB | None | None
-24332238 Paper: hankel_column_weights_v2.pdf 0.7 MB | None | None
-24659996 Paper: How Surprising Is a Match The Look-Elsewhere Count for 137, Worked by Hand.pdf 0.2 MB | None | None
-24410465 Paper: lawb_paper.pdf 0.7 MB | None | None
-24659634 Paper: Magnet Motors Why a Closed Loop Does No Work, Worked by Hand.pdf 0.2 MB | None | None
-24423913 Paper: thresholds_v2_2026-12-04.pdf 2.1 MB | None | None
-24886914 Paper: Reusing_a_Winternitz_key.pdf 0.7 MB | None | None
-24816136 Paper: physics_without_calculus.pdf 0.1 MB | None | None
-24760865 Paper: PropCert_Paper_v1.pdf 0.6 MB | None | None
-24658318 Paper: Proteins and Peptides Under Exact Checks Codon Counts, Levinthal's Number and th.pdf 0.5 MB | None | None
-24654776 Paper: jtp1_paper_v7.pdf 0.2 MB | None | None
-24660173 Paper: Radiation Pressure in a Closed Cavity Worked by Hand.pdf 0.1 MB | None | None
-24657128 Paper: The AES S-box Needs Exactly 221 Product Terms A Proof Checked Without a Solver.pdf 0.5 MB | None | None
-24331815 Paper: apery_classification_v2_98730236d807f67a.pdf 0.5 MB | None | None
-24656901 Paper: The Dumont–Foata Shift Identity Holds for Every n A Proof Worked by Hand.pdf 0.5 MB | None | None
-24517068 Paper: cube_v2_2026-12-04.pdf 0.5 MB | None | None
-24657290 Paper: The Periodic Table Under Exact Checks Shell Counts, the Filling Rule and the 137.pdf 0.5 MB | None | None
-24455421 Paper: franel.pdf 0.4 MB | None | None
-25706700 Paper: cliwoc_words_and_numbers.pdf 0.7 MB | None | None
-25423837 Paper: Unified_Space_Chemistry_Master_Dossier_v6.pdf 3.1 MB | None | None
+25021278 Paper: Census_Air_Import_Audit.pdf 2.7 MB | application/octet-stream | attachment; filename=Census_Air_Import_Audit.pdf
+23325628 Paper: centered_inverse_binomial_moments_v2.pdf 0.2 MB | application/octet-stream | attachment; filename=centered_inverse_binomial_moments_v2.pd
+24941836 Paper: Certificates_as_Data.pdf 0.3 MB | application/octet-stream | attachment; filename=Certificates_as_Data.pdf
+24817879 Paper: Certified_Algebra_Exact_Checks_from_Pencil_to_AI.pdf 7.2 MB | application/octet-stream | attachment; filename=Certified_Algebra_Exact_Checks_from_Pen
+25021196 Paper: Checking_NASA_v2.pdf 17 MB | application/octet-stream | attachment; filename=Checking_NASA_v2.pdf
+24941932 Paper: Checking_Published_Numbers_exactly.pdf 0.4 MB | application/octet-stream | attachment; filename=Checking_Published_Numbers_exactly.pdf
+24520617 Paper: Checking_the_Ancients.pdf 1.0 MB | application/octet-stream | attachment; filename=Checking_the_Ancients.pdf
+25738023 Paper: checking_the_clerks.pdf 1.5 MB | application/octet-stream | attachment; filename=checking_the_clerks.pdf
+25674194 Paper: checking_the_last_dinosaurs.pdf 6.9 MB | application/octet-stream | attachment; filename=checking_the_last_dinosaurs.pdf
+25730801 Paper: checking_the_lost_cargo.pdf 6.8 MB | application/octet-stream | attachment; filename=checking_the_lost_cargo.pdf
+25731655 Paper: checking_the_missing_land.pdf 4.7 MB | application/octet-stream | attachment; filename=checking_the_missing_land.pdf
+24519754 Paper: Checking_the_Palomar_transients.pdf 0.5 MB | application/octet-stream | attachment; filename=Checking_the_Palomar_transients.pdf
+24833270 Paper: Checking_the_Patterns_v2.pdf 0.5 MB | application/octet-stream | attachment; filename=Checking_the_Patterns_v2.pdf
+24760978 Paper: Rocket_Dispersion_Lean4_Paper_v5.pdf 0.3 MB | application/octet-stream | attachment; filename=Rocket_Dispersion_Lean4_Paper_v5.pdf
+24534520 Paper: BIPZ_Free_Umbral_Infinite_Divisibility_Note.pdf 0.1 MB | application/octet-stream | attachment; filename=BIPZ_Free_Umbral_Infinite_Divisibility_
+24342236 Paper: paper3_v5_41d290ed615a5f14.pdf 0.5 MB | application/octet-stream | attachment; filename=paper3_v5_41d290ed615a5f14.pdf
+25026307 Paper: Deep_Space_SGL_Technical_Specification_v3.pdf 3.2 MB | application/octet-stream | attachment; filename=Deep_Space_SGL_Technical_Specification_
+24825037 Paper: Exact_Algebra_in_Place_of_Calculus.pdf 0.3 MB | application/octet-stream | attachment; filename=Exact_Algebra_in_Place_of_Calculus.pdf
+25026184 Paper: Exact_Checks_Against_Floating_Point_Tools.pdf 0.7 MB | application/octet-stream | attachment; filename=Exact_Checks_Against_Floating_Point_Too
+24540314 Paper: Certified_Boolean_Synthesis_and_Hardware_Verification_v4 (1).pdf 1.0 MB | application/octet-stream | attachment; filename="Certified_Boolean_Synthesis_and_Hardwa | of 3: Exact_Rational_Tri_Mode_Systolic_RNS_Hardware_Accelerator_M1_M3.pdf, Verified_Engines_and_Hardware_Catalog_Specs.pdf
+24409973 Paper: m6g.pdf 0.4 MB | application/octet-stream | attachment; filename=m6g.pdf
+24534895 Paper: Cross_Domain_Technical_Note_v10.pdf 0.2 MB | application/octet-stream | attachment; filename=Cross_Domain_Technical_Note_v10.pdf | of 2: UPPR_Analytical_Proofs_rev2.pdf
+25706819 Paper: fireballs_that_fly_upward.pdf 0.8 MB | application/octet-stream | attachment; filename=fireballs_that_fly_upward.pdf
+24517537 Paper: geo.pdf 0.3 MB | application/octet-stream | attachment; filename=geo.pdf
+24410975 Paper: franel_note.pdf 0.2 MB | application/octet-stream | attachment; filename=franel_note.pdf
+24424875 Paper: lemmaL_paper_v2_2bada83e44a78ed8.pdf 0.5 MB | application/octet-stream | attachment; filename=lemmaL_paper_v2_2bada83e44a78ed8.pdf
+24863402 Paper: Hagihara_Example_3_7_below_alpha.pdf 0.3 MB | application/octet-stream | attachment; filename=Hagihara_Example_3_7_below_alpha.pdf
+24421504 Paper: zeta2_v2_f64e65f389be8413.pdf 0.6 MB | application/octet-stream | attachment; filename=zeta2_v2_f64e65f389be8413.pdf
+24332238 Paper: hankel_column_weights_v2.pdf 0.7 MB | application/octet-stream | attachment; filename=hankel_column_weights_v2.pdf
+24659996 Paper: How Surprising Is a Match The Look-Elsewhere Count for 137, Worked by Hand.pdf 0.2 MB | application/octet-stream | attachment; filename="How Surprising Is a Match The Look-Els
+24410465 Paper: lawb_paper.pdf 0.7 MB | application/octet-stream | attachment; filename=lawb_paper.pdf
+24659634 Paper: Magnet Motors Why a Closed Loop Does No Work, Worked by Hand.pdf 0.2 MB | application/octet-stream | attachment; filename="Magnet Motors Why a Closed Loop Does N
+24423913 Paper: thresholds_v2_2026-12-04.pdf 2.1 MB | application/octet-stream | attachment; filename=thresholds_v2_2026-12-04.pdf
+24886914 Paper: Reusing_a_Winternitz_key.pdf 0.7 MB | application/octet-stream | attachment; filename=Reusing_a_Winternitz_key.pdf
+24816136 Paper: physics_without_calculus.pdf 0.1 MB | application/octet-stream | attachment; filename=physics_without_calculus.pdf
+24760865 Paper: PropCert_Paper_v1.pdf 0.6 MB | application/octet-stream | attachment; filename=PropCert_Paper_v1.pdf
+24658318 Paper: Proteins and Peptides Under Exact Checks Codon Counts, Levinthal's Number and th.pdf 0.5 MB | also in ['24659344'] | application/octet-stream | attachment; filename="Proteins and Peptides Under Exact Chec
+24654776 Paper: jtp1_paper_v7.pdf 0.2 MB | application/octet-stream | attachment; filename=jtp1_paper_v7.pdf
+24660173 Paper: Radiation Pressure in a Closed Cavity Worked by Hand.pdf 0.1 MB | application/octet-stream | attachment; filename="Radiation Pressure in a Closed Cavity 
+24657128 Paper: The AES S-box Needs Exactly 221 Product Terms A Proof Checked Without a Solver.pdf 0.5 MB | application/octet-stream | attachment; filename="The AES S-box Needs Exactly 221 Produc
+24331815 Paper: apery_classification_v2_98730236d807f67a.pdf 0.5 MB | application/octet-stream | attachment; filename=apery_classification_v2_98730236d807f67
+24656901 Paper: The Dumont–Foata Shift Identity Holds for Every n A Proof Worked by Hand.pdf 0.5 MB | application/octet-stream | attachment; filename="The DumontFoata Shift Identity Holds f
+24517068 Paper: cube_v2_2026-12-04.pdf 0.5 MB | application/octet-stream | attachment; filename=cube_v2_2026-12-04.pdf
+24657290 Paper: The Periodic Table Under Exact Checks Shell Counts, the Filling Rule and the 137.pdf 0.5 MB | application/octet-stream | attachment; filename="The Periodic Table Under Exact Checks 
+24455421 Paper: franel.pdf 0.4 MB | application/octet-stream | attachment; filename=franel.pdf
+25706700 Paper: cliwoc_words_and_numbers.pdf 0.7 MB | application/octet-stream | attachment; filename=cliwoc_words_and_numbers.pdf
+25423837 Paper: Unified_Space_Chemistry_Master_Dossier_v6.pdf 3.1 MB | application/octet-stream | attachment; filename=Unified_Space_Chemistry_Master_Dossier_
 24950426 Paper: NO PDF, link to the record. Files: Lean_Closing_Record_code.zip
-24950484 Paper: What_is_checked_in_Lean_4.pdf 0.3 MB | None | None
-24659344 Paper: Proteins and Peptides Under Exact Checks Codon Counts, Levinthal's Number and th.pdf 0.5 MB | None | None
+24950484 Paper: What_is_checked_in_Lean_4.pdf 0.3 MB | application/octet-stream | attachment; filename=What_is_checked_in_Lean_4.pdf
+24659344 Paper: Proteins and Peptides Under Exact Checks Codon Counts, Levinthal's Number and th.pdf IS THE SAME FILE AS IN ['24658318'], link to the record
 24900833 Code: record 24900834
 24934315 Code: record 24934316
 25021240 Code: record 25021241
