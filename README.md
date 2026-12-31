@@ -38,4 +38,4 @@ The Castlink name and logo (`assets/castlink.webp`, `assets/castlink-small.webp`
 
 ## Web address
 
-`SITE` in `tools/make.js` is the one place the address is written. Change it when the domain is connected, then run `node tools/make.js && node tools/captain.js && node tools/pages.js`.
+`SITE` in `tools/make.js` is the one place the address is written. If the domain ever changes, change it there and in `CNAME`, then run `node tools/make.js && node tools/captain.js && node tools/pages.js`.

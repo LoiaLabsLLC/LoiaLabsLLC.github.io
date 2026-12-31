@@ -1,7 +1,7 @@
 // Made by Loia Labs LLC. Credit line only: no copyright claim is made in this file;
 // licence terms are in the LICENSE of the record that carries it.
 // node tools/make.js   writes index.html from the cards below. The words stand in the page itself, so it reads without any script.
-const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'), DP = 'https://loialabsllc.github.io/depositpages/', SITE = 'https://loialabsllc.github.io/', // SITE: change to https://loialabs.com/ on the day the domain is connected, then run make.js and pages.js
+const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'), DP = 'https://loialabs.com/depositpages/', SITE = 'https://loialabs.com/', // the one place the address is written; the file CNAME holds it for GitHub
   MATH = require('../assets/math.js');
 const C = [
   ['board', '#ff4a26', '#1b0803', '#fff', 'Everybody copies the number. We check it.', 'We take numbers people print and work them out again in fractions, the way you’d do it with a pencil. Top is what they printed. Bottom is what we got.', [['The paper', '25021196', 1]]],
