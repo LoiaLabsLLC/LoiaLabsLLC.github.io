@@ -2,13 +2,13 @@
 
 The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html and it runs. Nothing to install or build.
 
-**Start with the results:** [ten of them](results/README.md), each with who has checked it and what that leaves out. One was confirmed by an outside mathematician, six are checked in Lean 4, and two short scripts work four of them out again ([one](results/check_results.py), [two](results/check_boolean.py)). The [Lean folder](results/lean/) lists 5,259 lemmas and lets you pull one out to see what falls.
+**Start with the results:** [eleven of them](results/README.md), each with who has checked it and what that leaves out. One was confirmed by an outside mathematician, six are checked in Lean 4, and two short scripts work four of them out again ([one](results/check_results.py), [two](results/check_boolean.py)). The [Lean folder](results/lean/) lists 5,259 lemmas and lets you pull one out to see what falls.
 
 | Page | What it is |
 |---|---|
 | results.html | The results list, written by `node tools/results.js` together with `results/README.md` |
 | lean.html | Every lemma behind the two Dumont–Foata theorems, searchable. `node tools/lean.js` writes it; the list is `results/lean/lemmas.json` |
-| index.html | Thirty toys and Lemma, the prover, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
+| index.html | Thirty-one toys and Lemma, the prover, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
 | captain.html | The Captain Who Ran: six scenes to play on the Treasure of Lima. After each one, what is on record and what is only told. Its sums are in `assets/pencil.js`, its drawings in `assets/ship.js`, its scenes in `assets/captain.js`; `node tools/captain.js` writes the page |
 | bodies.html | Five worlds: what NASA found, what body the sums allow, and where the sums stop. The page itself is `tools/bodies.src.html`, kept exactly as it was made; `node tools/bodies.js` adds the top bar, the share tags and the link to `bodies_hand_math.pdf` |
 | check.html | Lemma, the prover: a claim about polynomials in one unknown is proved on a whole stretch or broken at a point, with the steps and a certificate. The prover is `assets/prove.js`, the page's own code is `assets/prover.js`, and `assets/check_certificate.py` checks a certificate without either of them |

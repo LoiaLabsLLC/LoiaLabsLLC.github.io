@@ -1,4 +1,4 @@
-# Ten results you can check
+# Eleven results you can check
 
 From [Loia Labs](https://loialabs.com/). Each one says who has checked it and what that leaves out. The same list with the playable versions is at [loialabs.com/results.html](https://loialabs.com/results.html).
 
@@ -18,17 +18,17 @@ It said a family of determinants, built on the Jacobi–Stirling triangle, can n
 
 Six knobs on a Dumont–Foata polynomial, each full or turned down. Whatever the size, one pattern fails before the rest, so one test answers for all 63.
 
-- **Who has checked it:** Every step that has to hold for all sizes at once is checked in Lean. With the next result, that came to 5,156 small steps.
+- **Who has checked it:** It’s proved in our book, Certified Algebra: Exact Checks, and every step that has to hold for all sizes at once is checked in Lean. With the next result, that came to 5,156 small steps.
 - **What that leaves out:** The smaller sizes rest on exact computer runs. Nobody outside has checked any of it yet.
-- [Play it](https://loialabs.com/#cube) · [The paper](https://zenodo.org/records/24845525/files/cube_v2_2026-12-04.pdf) · [What Lean checked](https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf) · [All 5,259 lemmas](lean.html) · [Lean files and logs](https://zenodo.org/records/24950427)
+- [Play it](https://loialabs.com/#cube) · [The paper](https://zenodo.org/records/24845525/files/cube_v2_2026-12-04.pdf) · [The book](https://zenodo.org/records/24900931/files/Certified_Algebra_Exact_Checks_from_Pencil_to_AI.pdf) · [What Lean checked](https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf) · [All 5,259 lemmas](lean.html) · [Lean files and logs](https://zenodo.org/records/24950427)
 
 ### And we know how far you can turn it
 
 The breaking point of that one pattern gets smaller with every size. A short formula gives it from size 2,004 up. At size 9,000 it’s off by less than one part in a thousand, and that limit keeps tightening.
 
-- **Who has checked it:** Lean, for the steps that hold at every size. Each one is in the list.
+- **Who has checked it:** Also from the book. Lean, for the steps that hold at every size. Each one is in the list.
 - **What that leaves out:** Sizes up to 2,003 rest on exact runs registered before they were made. Two arguments are pencil proofs nobody outside has checked.
-- [The paper](https://zenodo.org/records/24845789/files/thresholds_v2_2026-12-04.pdf) · [What Lean checked](https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf)
+- [The paper](https://zenodo.org/records/24845789/files/thresholds_v2_2026-12-04.pdf) · [The book](https://zenodo.org/records/24900931/files/Certified_Algebra_Exact_Checks_from_Pencil_to_AI.pdf) · [What Lean checked](https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf)
 
 ### Every edge passes. The middle fails.
 
@@ -55,6 +55,14 @@ Seven throttle curves. Five are proved to stay inside their limits everywhere. T
 - [The paper](https://zenodo.org/records/24760867/files/PropCert_Paper_v1.pdf) · [Lean files and code](https://zenodo.org/records/24760791)
 
 ## Proved by us. Waiting for somebody to try.
+
+### Six knobs. Turn any one up and it falls.
+
+Take the six-variable Dumont–Foata polynomials and divide each by the square of the one before. On the cube from 1/2 to 1, raising any of the six variables lowers that ratio, at every size from 3 up.
+
+- **Who has checked it:** Exact certificates for sizes 3 to 52, with 21 to 51 run again on a second machine. Beyond that, two written proofs: one by analysis, and one with no calculus that passed a test sealed before it ran, after a first attempt failed and was kept.
+- **What that leaves out:** No outside expert has reviewed the proofs yet, and this one isn’t in Lean.
+- [Play it](https://loialabs.com/#six) · [The paper](https://zenodo.org/records/24900864/files/Six_Variable_Dumont_Foata_v7.pdf) · [The second machine](https://zenodo.org/records/23891158)
 
 ### Try any number. Only 1 survives.
 
