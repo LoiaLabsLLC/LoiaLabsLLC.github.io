@@ -1,4 +1,4 @@
-# Nine results you can check
+# Ten results you can check
 
 From [Loia Labs](https://loialabs.com/). Each one says who has checked it and what that leaves out. The same list with the playable versions is at [loialabs.com/results.html](https://loialabs.com/results.html).
 
@@ -18,15 +18,15 @@ It said a family of determinants, built on the Jacobi–Stirling triangle, can n
 
 Six knobs on a Dumont–Foata polynomial, each full or turned down. Whatever the size, one pattern fails before the rest, so one test answers for all 63.
 
-- **Who has checked it:** Every step that has to hold for all sizes at once is checked in Lean. With the next result, that came to 5,156 lemmas.
+- **Who has checked it:** Every step that has to hold for all sizes at once is checked in Lean. With the next result, that came to 5,156 small steps.
 - **What that leaves out:** The smaller sizes rest on exact computer runs. Nobody outside has checked any of it yet.
-- [Play it](https://loialabs.com/#cube) · [The paper](https://zenodo.org/records/24845525/files/cube_v2_2026-12-04.pdf) · [What Lean checked](https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf) · [All 5,156 lemmas](lean.html) · [Lean files and logs](https://zenodo.org/records/24950427)
+- [Play it](https://loialabs.com/#cube) · [The paper](https://zenodo.org/records/24845525/files/cube_v2_2026-12-04.pdf) · [What Lean checked](https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf) · [All 5,259 lemmas](lean.html) · [Lean files and logs](https://zenodo.org/records/24950427)
 
 ### And we know how far you can turn it
 
 The breaking point of that one pattern gets smaller with every size. A short formula gives it from size 2,004 up. At size 9,000 it’s off by less than one part in a thousand, and that limit keeps tightening.
 
-- **Who has checked it:** Lean, for the steps that hold at every size. Each one is in the list of 5,156.
+- **Who has checked it:** Lean, for the steps that hold at every size. Each one is in the list.
 - **What that leaves out:** Sizes up to 2,003 rest on exact runs registered before they were made. Two arguments are pencil proofs nobody outside has checked.
 - [The paper](https://zenodo.org/records/24845789/files/thresholds_v2_2026-12-04.pdf) · [What Lean checked](https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf)
 
@@ -72,6 +72,14 @@ Put an x inside Apéry’s numbers. They pass at 0, at 1/4 and from 1 up. Everyw
 - **What that leaves out:** No outside mathematician has read our proof.
 - [Play it](https://loialabs.com/#quarter) · [The paper](https://zenodo.org/records/24423600/files/apery_classification_v2_98730236d807f67a.pdf) · [Code](https://zenodo.org/records/24331682) · [Check it](check_results.py)
 
+### A 4-bit multiplier takes 121 terms. Not 120.
+
+Built the two-level way, a circuit that multiplies two 4-bit numbers needs 121 product terms. The proof is a list of weights that add up to 241/2, and terms come whole. The first S-box of the DES cipher takes 52, by 103/2.
+
+- **Who has checked it:** The paper’s own checker, and a second script that shares no code with it and has no solver in it. It rebuilds the multiplier, tries all 606 candidate terms, checks our 121-term circuit, and refuses the proof if one weight is raised.
+- **What that leaves out:** No outside expert has read it. It counts two-level circuits only. Chips use more levels, and fewer parts.
+- [Play it](https://loialabs.com/#half) · [The paper](https://zenodo.org/records/24540315/files/Certified_Boolean_Synthesis_and_Hardware_Verification_v4%20%281%29.pdf) · [Check it](check_boolean.py)
+
 ### 221 pieces. Not one fewer.
 
 The table at the heart of AES encryption, built the two-level way, takes 221 product terms. We had a circuit with 221. This proves nobody will find one with 220.
@@ -88,11 +96,17 @@ python3 check_results.py
 
 Python's standard library only. It works the 2018 determinant out again, then finds the size at which each x on the two playable cards breaks, and checks the small sizes by a second method. Give it a bigger number, such as `python3 check_results.py 40`, to look further.
 
+```
+python3 check_boolean.py
+```
+
+The 4-bit multiplier and the first DES S-box: it builds each one, lists every candidate term, and checks the weights in `boolean_certs.json` and our circuits against them. No solver.
+
 `lean/Paper2Hankel.lean` is our Lean 4 file for the 2018 conjecture. [Run it on Lean's own website](https://live.lean-lang.org/#url=https%3A%2F%2Floialabs.com%2Fresults%2Flean%2FPaper2Hankel.lean), with nothing to install. It compiled on Lean 4.36.0-rc2 with Mathlib 9d581dff, and again on that site with Lean 4.38.0-rc2: no errors, six theorems printed, and eight notes about style. Its six printed theorems rest on `propext`, `Classical.choice` and `Quot.sound`, with no `sorry`. SHA-256 begins `d6861dd22bc3a274`. To check it, put it in a Lean 4 project that has Mathlib and run `lake env lean Paper2Hankel.lean`.
 
 ## Lean
 
-[lean/](lean/) holds the Lean files we can show in full here, the list of all 5,156 lemmas behind the two Dumont–Foata theorems, and a script that pulls one lemma out and says what falls.
+[lean/](lean/) holds the Lean files we can show in full here, the list of all 5,259 lemmas Lean has passed for us, and a script that pulls one lemma out and says what falls.
 
 ## Credit
 
