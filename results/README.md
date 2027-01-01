@@ -10,7 +10,7 @@ It said a family of determinants, built on the Jacobi–Stirling triangle, can n
 
 - **Who has checked it:** The credit is shared between Loia Labs and Cinna Davis’s Solved Conjectures project, which posted the same counterexample six minutes before our paper went up. Each now cites the other. Lean has passed it twice, once from each side. The mathematician who keeps the list of open problems checked it and marked it disproved. The French site Progresser en maths ran the Solved Conjectures proof again and wrote one of its own for any four weights.
 - **What that leaves out:** That one value below zero ends the conjecture is read from its definition, by hand. Our rule for tables of every size was tried from outside on 60 random cases and held, but nobody outside has checked its proof.
-- [Play it](https://loialabs.com/#zhu) · [Run it in Lean](https://live.lean-lang.org/#url=https%3A%2F%2Floialabs.com%2Fresults%2Flean%2FPaper2Hankel.lean) · [The paper](https://zenodo.org/records/25562690/files/hankel_column_weights_v2.pdf) · [Our Lean file](lean/Paper2Hankel.lean) · [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) · [The verdict](https://bishaldeb.com/positivity/themes/SMSCHTP/hankel.html) · [The write-up, in French](https://progresser-en-maths.com/matrice-de-hankel/) · [Code](https://zenodo.org/records/25563222)
+- [Play it](https://loialabs.com/#zhu) · [Run it in Lean](https://live.lean-lang.org/#url=https%3A%2F%2Floialabs.com%2Fresults%2Flean%2FPaper2Hankel.lean) · [The paper](https://zenodo.org/records/25562690/files/hankel_column_weights_v2.pdf) · [Our Lean file](lean/Paper2Hankel.lean) · [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/zhu-jacobi-stirling/README.md) · [The verdict](https://bishaldeb.com/positivity/themes/SMSCHTP/hankel.html) · [The write-up, in French](https://progresser-en-maths.com/matrice-de-hankel/) · [Code](https://zenodo.org/records/25563222)
 
 ## Checked line by line in Lean
 
@@ -76,9 +76,9 @@ Cube each row of Pascal’s triangle, weight it by x and add it up. At 1 the lis
 
 Put an x inside Apéry’s numbers. They pass at 0, at 1/4 and from 1 up. Everywhere else above zero, they break.
 
-- **Who has checked it:** Exact runs, and a proof written out in full. Another group, Knowledge Sense, proved the part from 1 up before we posted ours.
+- **Who has checked it:** Exact runs, and a proof written out in full. Solved Conjectures later proved the same full answer its own way, not having found ours, and now cites our paper as the earlier one. There is a stricter test, where the shifted tables must pass too. Two groups settled that before us: Knowledge Sense from 1 up, Brandon Li and Ethan Yeroushalmi between 0 and 1.
 - **What that leaves out:** No outside mathematician has read our proof.
-- [Play it](https://loialabs.com/#quarter) · [The paper](https://zenodo.org/records/24423600/files/apery_classification_v2_98730236d807f67a.pdf) · [Code](https://zenodo.org/records/24331682) · [Check it](check_results.py)
+- [Play it](https://loialabs.com/#quarter) · [The paper](https://zenodo.org/records/24423600/files/apery_classification_v2_98730236d807f67a.pdf) · [Code](https://zenodo.org/records/24331682) · [Check it](check_results.py) · [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/sokal-apery-moment-threshold/HAMBURGER.md) · [Li and Yeroushalmi](https://doi.org/10.5281/zenodo.24043854)
 
 ### A 4-bit multiplier takes 121 terms. Not 120.
 
@@ -118,7 +118,7 @@ The 4-bit multiplier and the first DES S-box: it builds each one, lists every ca
 
 ## Credit
 
-The credit for the counterexample to the 2018 conjecture is shared between Loia Labs and Cinna Davis's [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) project, which posted it first, by six minutes, and has a Lean proof of it. We claim no priority.
+The credit for the counterexample to the 2018 conjecture is shared between Loia Labs and Cinna Davis's [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/zhu-jacobi-stirling/README.md) project, which posted it first, by six minutes, and has a Lean proof of it. We claim no priority.
 
 The work was directed by the author. Most of the computational work was done with Claude (Anthropic) and Gemini (Google), with support from Grok (xAI). The text was drafted with AI assistance from the project's records and edited by the author, who takes responsibility for its contents.
 
