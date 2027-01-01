@@ -65,7 +65,7 @@ const RECORDS = [{"id":"25737462","t":"Ancient accounts in 3D: clay receipts and
 {"id":"25423837","t":"Unified Space-Chemistry, Flight Hardware and Human Longevity Master Dossier (P1-P16)","k":"Paper","th":"Space","u":"https://zenodo.org/records/25423838/files/Unified_Space_Chemistry_Master_Dossier_v6.pdf","mb":3.1},
 {"id":"24950426","t":"What is checked in Lean 4: code and logs","k":"Paper","th":"Pure mathematics","u":"https://zenodo.org/records/24950427"},
 {"id":"24950484","t":"What is checked in Lean 4: the closing record for the corner threshold and the cube theorem","k":"Paper","th":"Pure mathematics","u":"https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf","mb":0.3},
-{"id":"24659344","t":"Which Sequences Fold? The 2D HP Lattice Model, Enumerated Exactly","k":"Paper","th":"Everyday checks","u":"https://zenodo.org/records/24659345"},
+{"id":"24659344","t":"Which Sequences Fold? The 2D HP Lattice Model, Enumerated Exactly","k":"Paper","th":"Everyday checks","u":"https://zenodo.org/records/24659345/latest"},
 {"id":"24900833","t":"A monotonicity property of the six-variable Dumont–Foata polynomials, version 7: programs and logs","k":"Code","th":"Pure mathematics","u":"https://zenodo.org/records/24900834"},
 {"id":"24934315","t":"Bridging the Tech Gap: code and data record","k":"Code","th":"Machines and codes","u":"https://zenodo.org/records/24934316"},
 {"id":"25021240","t":"Census Air-Import Audit: code and run notes","k":"Code","th":"Everyday checks","u":"https://zenodo.org/records/25021241"},
