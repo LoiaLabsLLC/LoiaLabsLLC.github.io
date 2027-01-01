@@ -1,4 +1,4 @@
-# Eleven results you can check
+# Twelve results you can check
 
 From [Loia Labs](https://loialabs.com/). Each one says who has checked it and what that leaves out. The same list with the playable versions is at [loialabs.com/results.html](https://loialabs.com/results.html).
 
@@ -94,7 +94,15 @@ The table at the heart of AES encryption, built the two-level way, takes 221 pro
 
 - **Who has checked it:** A short script rebuilds the table from its definition and checks the proof in seconds. No solver has to be trusted.
 - **What that leaves out:** No outside expert has read it. It’s about the size of the circuit, and it doesn’t weaken AES.
-- [The paper](https://zenodo.org/records/24657129/files/The%20AES%20S-box%20Needs%20Exactly%20221%20Product%20Terms%20A%20Proof%20Checked%20Without%20a%20Solver.pdf)
+- [Play it](https://loialabs.com/#aes) · [The paper](https://zenodo.org/records/24657129/files/The%20AES%20S-box%20Needs%20Exactly%20221%20Product%20Terms%20A%20Proof%20Checked%20Without%20a%20Solver.pdf) · [The circuit and the script](https://zenodo.org/records/24654976)
+
+### Use a one-time key twice: 1 in 337,225
+
+A Winternitz key is good for one message. Use it twice, at the size inside SLH-DSA-128, and the chance that a random third message can be forged is 2.965378341180 in a million, certified to twelve figures. The formula people use comes out about 11% too high.
+
+- **Who has checked it:** The run was sealed before it started. On small keys it matches a count of every case. We also threw three billion random tries at it: 1 in 329,888, about as close as luck allows.
+- **What that leaves out:** No outside expert has read it. It’s an average, and it assumes a perfect hash.
+- [Play it](https://loialabs.com/#reuse) · [The paper](https://zenodo.org/records/24891696/files/Reusing_a_Winternitz_key.pdf) · [Code and logs](https://zenodo.org/records/24891742) · [Three billion tries](one_time_key_tries.js)
 
 ## Run it
 

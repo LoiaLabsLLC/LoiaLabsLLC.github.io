@@ -8,7 +8,7 @@ The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html
 |---|---|
 | results.html | The results list, written by `node tools/results.js` together with `results/README.md` |
 | lean.html | Every Lean lemma from the book and four papers, searchable. `node tools/lean.js` writes it; the list is `results/lean/lemmas.json` |
-| index.html | Thirty-one toys and Lemma, the prover, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
+| index.html | Thirty-four toys and Lemma, the prover, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
 | index.html, first card | Our first theorem in glass. The sheets in the cube are levels of the ratio R3 = G4 / G3^2 of Dumont-Foata polynomials with the knobs in pairs. `assets/cube.js` traces the cube live in WebGL; `assets/glass-*.webp` is the same scene traced ahead of time, for phones without it, and `assets/plate-*.webp` is that scene without the cube |
 | captain.html | The Captain Who Ran: six scenes to play on the Treasure of Lima. After each one, what is on record and what is only told. Its sums are in `assets/pencil.js`, its drawings in `assets/ship.js`, its scenes in `assets/captain.js`; `node tools/captain.js` writes the page |
 | bodies.html | Five worlds: what NASA found, what body the sums allow, and where the sums stop. The page itself is `tools/bodies.src.html`, kept exactly as it was made; `node tools/bodies.js` adds the top bar, the share tags and the link to `bodies_hand_math.pdf` |

@@ -1,0 +1,10 @@
+// Made by Loia Labs LLC. Credit line only: no copyright claim is made in this file;
+// licence terms are in the LICENSE of the record that carries it.
+// node results/one_time_key_tries.js [millions of tries]   A plain try at the number in doi:10.5281/zenodo.24886914: deal two random messages to one key (32 digits and 3 check digits, 16 steps each),
+// throw random third messages at it, count the ones the key can already sign. A test of the exact value, not a proof of it. Same seed, same answer.
+let a = 1234567, b = 88172645, c = 5783321, e = 6615241; const r32 = () => { const t = b << 9; let r = Math.imul(a, 5); r = Math.imul((r << 7) | (r >>> 25), 9); c ^= a; e ^= b; b ^= c; a ^= e; c ^= t; e = (e << 11) | (e >>> 21); return r >>> 0; };
+const msg = () => { const d = []; for (let k = 0; k < 4; k++) { let v = r32(); for (let i = 0; i < 8; i++) { d.push(v & 15); v >>>= 4; } } let s = 480; for (const q of d) s -= q; return [...d, s & 15, s >> 4 & 15, s >> 8]; };
+const passes = (lo) => { let s = 480; for (let k = 0; k < 4; k++) { let v = r32(); for (let i = 0; i < 8; i++) { const q = v & 15; if (q < lo[k * 8 + i]) return 0; s -= q; v >>>= 4; } } return (s & 15) >= lo[32] && (s >> 4 & 15) >= lo[33] && (s >> 8) >= lo[34] ? 1 : 0; };
+const PAIRS = Math.round((+process.argv[2] || 3000) * 1e6 / 4000); let hit = 0, sq = 0, once = 0; for (let j = 0; j < PAIRS; j++) { const p = msg(), q = msg(), lo = p.map((v, i) => Math.min(v, q[i])); let h = 0; for (let i = 0; i < 4000; i++) h += passes(lo); hit += h; sq += h * h; if (j % 50 === 0) for (let i = 0; i < 4000; i++) once += passes(p); }
+const n = PAIRS * 4000, mean = hit / n, se = Math.sqrt((sq / PAIRS - (hit / PAIRS) ** 2) / PAIRS) / 4000, exact = 2.965378341180e-6, z = (mean - exact) / se;
+console.log(`${n.toLocaleString('en-US')} tries over ${PAIRS.toLocaleString('en-US')} pairs, ${hit.toLocaleString('en-US')} forged: 1 in ${Math.round(1 / mean).toLocaleString('en-US')}. The paper's exact value is 1 in 337,225. Off by ${z.toFixed(2)} standard errors.`); console.log(`Signed once only: ${once} forged.`); console.log(Math.abs(z) < 3 && !once ? 'PASS' : 'FAIL');
