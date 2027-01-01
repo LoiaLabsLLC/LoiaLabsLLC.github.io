@@ -39,7 +39,7 @@ ${n} lemmas and theorems, checked in Lean 4, behind two theorems on the six-vari
 | [lemmas.json](lemmas.json) | All ${n}: name, exact statement, the file it is in and the axioms its log prints |
 | [LRI.lean](LRI.lean) | ${D.files.find((f) => f[0] === 'LRI.lean')[3].toLocaleString('en-US')} of them in one file, ending in \`LRT.cornerLR\`: the corner check of the cube theorem for every size from 401 up. SHA-256 begins \`a7182d04f288a175\` |
 | [what_falls.py](what_falls.py) | Reads LRI.lean, finds the ${up} lemmas that hold \`LRT.cornerLR\` up, and says what falls when one is pulled |
-| [Paper2Hankel.lean](Paper2Hankel.lean) | Our check of the counterexample to Zhu's 2018 conjecture, six printed theorems. Shared credit for the counterexample: Cinna Davis, [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) |
+| [Paper2Hankel.lean](Paper2Hankel.lean) ([run it](https://live.lean-lang.org/#url=https%3A%2F%2Floialabs.com%2Fresults%2Flean%2FPaper2Hankel.lean)) | Our check of the counterexample to Zhu's 2018 conjecture, six printed theorems. Shared credit for the counterexample: Cinna Davis, [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) |
 
 \`\`\`
 python3 what_falls.py LRF.face_up

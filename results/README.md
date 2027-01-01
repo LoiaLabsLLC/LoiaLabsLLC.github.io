@@ -10,7 +10,7 @@ It said a family of determinants, built on the Jacobi–Stirling triangle, can n
 
 - **Who has checked it:** Shared credit: Cinna Davis of the Solved Conjectures project posted the same counterexample six minutes before our paper went up, and each of us now cites the other. Lean has passed it twice, once from each side. The mathematician who keeps the list of open problems checked it and marked it disproved. The French site Progresser en maths ran the Solved Conjectures proof again and wrote one of its own for any four weights.
 - **What that leaves out:** That one value below zero ends the conjecture is read from its definition, by hand. Our rule for tables of every size was tried from outside on 60 random cases and held, but nobody outside has checked its proof.
-- [Play it](https://loialabs.com/#zhu) · [The paper](https://zenodo.org/records/25562690/files/hankel_column_weights_v2.pdf) · [Our Lean file](lean/Paper2Hankel.lean) · [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) · [The verdict](https://bishaldeb.com/positivity/themes/SMSCHTP/hankel.html) · [The write-up, in French](https://progresser-en-maths.com/matrice-de-hankel/) · [Code](https://zenodo.org/records/25563222)
+- [Play it](https://loialabs.com/#zhu) · [Run it in Lean](https://live.lean-lang.org/#url=https%3A%2F%2Floialabs.com%2Fresults%2Flean%2FPaper2Hankel.lean) · [The paper](https://zenodo.org/records/25562690/files/hankel_column_weights_v2.pdf) · [Our Lean file](lean/Paper2Hankel.lean) · [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) · [The verdict](https://bishaldeb.com/positivity/themes/SMSCHTP/hankel.html) · [The write-up, in French](https://progresser-en-maths.com/matrice-de-hankel/) · [Code](https://zenodo.org/records/25563222)
 
 ## Checked line by line in Lean
 
@@ -88,7 +88,7 @@ python3 check_results.py
 
 Python's standard library only. It works the 2018 determinant out again, then finds the size at which each x on the two playable cards breaks, and checks the small sizes by a second method. Give it a bigger number, such as `python3 check_results.py 40`, to look further.
 
-`lean/Paper2Hankel.lean` is our Lean 4 file for the 2018 conjecture. It compiled on Lean 4.36.0-rc2 with Mathlib 9d581dff. Its six printed theorems rest on `propext`, `Classical.choice` and `Quot.sound`, with no `sorry`. SHA-256 begins `d6861dd22bc3a274`. To check it, put it in a Lean 4 project that has Mathlib and run `lake env lean Paper2Hankel.lean`.
+`lean/Paper2Hankel.lean` is our Lean 4 file for the 2018 conjecture. [Run it on Lean's own website](https://live.lean-lang.org/#url=https%3A%2F%2Floialabs.com%2Fresults%2Flean%2FPaper2Hankel.lean), with nothing to install. It compiled on Lean 4.36.0-rc2 with Mathlib 9d581dff, and again on that site with Lean 4.38.0-rc2: no errors, six theorems printed, and eight notes about style. Its six printed theorems rest on `propext`, `Classical.choice` and `Quot.sound`, with no `sorry`. SHA-256 begins `d6861dd22bc3a274`. To check it, put it in a Lean 4 project that has Mathlib and run `lake env lean Paper2Hankel.lean`.
 
 ## Lean
 
