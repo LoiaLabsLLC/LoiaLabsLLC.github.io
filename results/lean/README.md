@@ -1,12 +1,13 @@
 # Lean
 
-5,259 lemmas and theorems that Lean 4 has passed. 5,156 are from the book Certified Algebra: Exact Checks from Pencil to AI, Parts IX and X, where they carry the cube theorem and the corner threshold. The rest come from four more records. To search them: [loialabs.com/lean.html](https://loialabs.com/lean.html).
+5,400 lemmas and theorems that Lean 4 has passed. 5,297 are from the book Certified Algebra: Exact Checks from Pencil to AI, Parts IX and X, where they carry the cube theorem and the corner threshold. The rest come from four more records. To search them: [loialabs.com/lean.html](https://loialabs.com/lean.html).
 
 | File | What it is |
 |---|---|
-| [lemmas.json](lemmas.json) | All 5,259: name, exact statement, the file it is in and the axioms its log prints |
+| [lemmas.json](lemmas.json) | All 5,400: name, exact statement, the file it is in and the axioms its log prints |
 | [LRI.lean](LRI.lean) | 1,168 of them in one file, ending in `LRT.cornerLR`: the corner check of the cube theorem for every size from 401 up. SHA-256 begins `a7182d04f288a175` |
 | [what_falls.py](what_falls.py) | Reads LRI.lean, finds the 564 lemmas that hold `LRT.cornerLR` up, and says what falls when one is pulled |
+| [part9/](part9/) | The four Lean files of the book’s Part IX, 141 lemmas: P3Algebra (the finite algebra of Chapter 48), P3TP2 (two tables with no negative 2 by 2 minor have a product with none), P3Cut (every moment is a sum over paths cut in the middle), P3T1 (the one chain that fails at a single place). They ran on Lean 4.36.0-rc2 with Mathlib 9d581dff and have not been run again on a newer version |
 | [Paper2Hankel.lean](Paper2Hankel.lean) ([run it](https://live.lean-lang.org/#url=https%3A%2F%2Floialabs.com%2Fresults%2Flean%2FPaper2Hankel.lean)) | Our check of the counterexample to Zhu's 2018 conjecture, six printed theorems. Shared credit for the counterexample: Cinna Davis, [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) |
 
 ```
@@ -15,7 +16,7 @@ python3 what_falls.py LRF.face_up
 
 ## Every file and log
 
-The book’s 51 Lean files with their logs are in the public record [doi:10.5281/zenodo.24950427](https://doi.org/10.5281/zenodo.24950427). A file often carries an earlier one whole, so those counts overlap. The 5,259 counts each name once. For the other records the count is the theorems listed from that file.
+Part X’s 51 Lean files with their logs are in the public record [doi:10.5281/zenodo.24950427](https://doi.org/10.5281/zenodo.24950427). The logs of the four Part IX files are in the book’s code record, [doi:10.5281/zenodo.24900915](https://doi.org/10.5281/zenodo.24900915), folder lean_record. A file often carries an earlier one whole, so those counts overlap. The 5,400 counts each name once. For the other records the count is the theorems listed from that file.
 
 | Lean file | Theorems | Log | Log fingerprint | Record |
 |---|---|---|---|---|
@@ -86,6 +87,10 @@ The book’s 51 Lean files with their logs are in the public record [doi:10.5281
 | PropCert_VtvlLandingIspMdry.lean | 6 | PropCert_Phase3_v2_desktop_log.txt | `cb720fa89eacb78a` | [the throttle record](https://zenodo.org/records/24760791) |
 | PropCert_VtvlTightDepth2.lean | 6 | PropCert_Phase3_v2_desktop_log.txt | `cb720fa89eacb78a` | [the throttle record](https://zenodo.org/records/24760791) |
 | Paper2Hankel.lean | 6 | run on live.lean-lang.org |  | our file on the 2018 conjecture |
+| P3Algebra.lean | 42 | P3Algebra_log.txt | `7b2d82339c300141` | [the book’s code record](https://zenodo.org/records/24900915) |
+| P3TP2.lean | 12 | P3TP2_log.txt | `5a8fc86393a81a5b` | [the book’s code record](https://zenodo.org/records/24900915) |
+| P3Cut.lean | 51 | P3Cut_log.txt | `e4a6c3b9d7bbc8d9` | [the book’s code record](https://zenodo.org/records/24900915) |
+| P3T1.lean | 36 | P3T1_log.txt | `14b9340192a3c31e` | [the book’s code record](https://zenodo.org/records/24900915) |
 
 Every theorem in these logs rests on `propext`, `Classical.choice` and `Quot.sound`, or on fewer. Fingerprints are the first 16 hex digits of SHA-256.
 

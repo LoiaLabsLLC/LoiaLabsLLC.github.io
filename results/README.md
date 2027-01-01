@@ -20,7 +20,7 @@ Six knobs on a Dumont–Foata polynomial, each full or turned down. Whatever the
 
 - **Who has checked it:** It’s proved in our book, Certified Algebra: Exact Checks, and every step that has to hold for all sizes at once is checked in Lean. With the next result, that came to 5,156 small steps.
 - **What that leaves out:** The smaller sizes rest on exact computer runs. Nobody outside has checked any of it yet.
-- [Play it](https://loialabs.com/#cube) · [The paper](https://zenodo.org/records/24845525/files/cube_v2_2026-12-04.pdf) · [The book](https://zenodo.org/records/24900931/files/Certified_Algebra_Exact_Checks_from_Pencil_to_AI.pdf) · [What Lean checked](https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf) · [All 5,259 lemmas](lean.html) · [Lean files and logs](https://zenodo.org/records/24950427)
+- [Play it](https://loialabs.com/#cube) · [The paper](https://zenodo.org/records/24845525/files/cube_v2_2026-12-04.pdf) · [The book](https://zenodo.org/records/24900931/files/Certified_Algebra_Exact_Checks_from_Pencil_to_AI.pdf) · [What Lean checked](https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf) · [All 5,400 lemmas](lean.html) · [Lean files and logs](https://zenodo.org/records/24950427)
 
 ### And we know how far you can turn it
 
@@ -114,7 +114,7 @@ The 4-bit multiplier and the first DES S-box: it builds each one, lists every ca
 
 ## Lean
 
-[lean/](lean/) holds the Lean files we can show in full here, the list of all 5,259 lemmas Lean has passed for us, and a script that pulls one lemma out and says what falls.
+[lean/](lean/) holds the Lean files we can show in full here, the list of all 5,400 lemmas Lean has passed for us, and a script that pulls one lemma out and says what falls.
 
 ## Credit
 
