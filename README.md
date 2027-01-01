@@ -27,7 +27,7 @@ The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html
 
 ## Privacy
 
-No trackers and no cookies. The camera tools work on the phone itself and send nothing. The browser keeps three notes for the reader alone: calm mode, which toys are finished, and Lemma's version.
+No trackers and no cookies. The camera tools work on the phone itself and send nothing. The browser keeps four notes for the reader alone: calm mode, which toys are finished, Lemma's version, and when each of her lessons was last got right.
 
 ## Credit
 
