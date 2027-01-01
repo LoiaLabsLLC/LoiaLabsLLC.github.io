@@ -20,6 +20,9 @@ button:active,.btn:active{transform:translateY(2px)}
 .foot{margin-top:72px;padding:34px max(5vw,16px) 44px;background:var(--ink);color:var(--bg)}.foot>div{max-width:1180px;margin:auto;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));font-size:15px}
 
 [hidden]{display:none!important}
+/* the machine on each inner page */
+.rig{margin:clamp(14px,3vw,34px) calc(50% - 50vw) 0!important;max-width:none!important;width:100vw}.rig canvas{display:block;width:100%;height:clamp(290px,82vw,430px);touch-action:pan-y;cursor:pointer;outline-offset:-4px}.rig figcaption{font-weight:700;font-size:17px;line-height:1.35;min-height:4.05em;padding:0 max(5vw,16px);max-width:1310px;margin:10px auto 0}.rig figcaption a{text-decoration-thickness:2px;text-underline-offset:4px}
+@media(min-width:900px){.rig figcaption{min-height:2.7em}.page.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);column-gap:40px;align-content:center;padding-inline:max(5vw,calc(50vw - 590px))}.page.two>*{grid-column:1;margin-inline:0!important}.page.two>h1{align-self:end;font-size:clamp(52px,6.4vw,92px)}.page.two>.rig{grid-column:2;grid-row:1/span 9;width:100%;margin:0!important;align-self:center}.page.two>.rig canvas{height:clamp(380px,40vw,540px)}.page.two>.rig figcaption{padding:0}}
 
 /* Lemma */
 .slot{display:block;aspect-ratio:300/380;position:relative}.slot img,.slot canvas{width:100%!important;height:100%!important;display:block;position:static!important}.slot .still{position:absolute!important;inset:0;pointer-events:none;transition:opacity .2s}.ink{display:inline-block;animation:cool 1.3s both}@keyframes cool{0%{opacity:0;color:#fff;text-shadow:0 0 6px #fff,0 0 18px #5fc8ff,0 0 42px #5fc8ff}12%{opacity:1}100%{text-shadow:none}}

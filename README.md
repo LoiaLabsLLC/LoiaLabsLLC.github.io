@@ -22,6 +22,8 @@ The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html
 ## Changing it
 
 - Words on the toys: `tools/make.js`, then `node tools/make.js`
+- The front card: `assets/cube.js` (the live glass), `assets/toys.js` under `T.world` (six rings as six switches, 64 settings, and the 64 towers on the horizon, each as tall as its exact ratio). `assets/glass-*.webp`, `plate-*.webp` and `sky.png` are its traced pictures.
+- The machine on each inner page: `assets/machines.js`. Papers on a wheel, results as walls that get hit, fractions closing in on the square root of 2, a hunt for one wrong sum, and a world of Lean lemmas.
 - Results: `tools/results.js`, then `node tools/results.js`. `node tools/check.js` checks that each one names who has checked it and what is left open, and works out every column of the two skyline toys again.
 - Words on the other pages: `tools/pages.js`, then `node tools/pages.js`
 - Lemma's lessons: `assets/lessons.js`, then `node tools/check.js`. Each page must hold exactly one wrong line.
