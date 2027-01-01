@@ -6,6 +6,7 @@ The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html
 |---|---|
 | index.html | Twenty-two toys and an AI assistant named Lemma, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
 | captain.html | The Captain Who Ran: six scenes to play on the Treasure of Lima. After each one, what is on record and what is only told. Its sums are in `assets/pencil.js`, its drawings in `assets/ship.js`, its scenes in `assets/captain.js`; `node tools/captain.js` writes the page |
+| bodies.html | Five worlds: what NASA found, what body the sums allow, and where the sums stop. The page itself is `tools/bodies.src.html`, kept exactly as it was made; `node tools/bodies.js` adds the top bar, the share tags and the link to `bodies_hand_math.pdf` |
 | teach.html | Teach Lemma: ten lessons where the reader is the teacher, with worksheets to print |
 | light.html | The Light Lab: seven camera tricks for a phone |
 | papers.html | The papers: where to start, then all of them by subject, searchable, with the 3D pages and code records. library.html is the old address and sends people on |

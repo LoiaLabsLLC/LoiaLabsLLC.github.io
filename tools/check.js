@@ -10,3 +10,5 @@ if (bad || slip.length) process.exit(1);
 { const L = require('../assets/lessons.js'), hold = (q) => { try { return E.check(q).ok === true; } catch { return false; } }; let wrong = 0; const say = (...a) => { wrong++; console.log('LESSON', ...a); };
   for (const l of L) { if (l.tell.length !== 3 || l.tell.filter((t) => t[3]).length !== 1) say(l.id, 'needs three replies and one right one'); for (const t of l.tell) if (!hold(t[1])) say(l.id, 'does not follow:', t[1]); const bad = l.page.filter((p) => !hold(p[1])); if (bad.length !== 1) say(l.id, bad.length, 'wrong lines'); else if (!hold(bad[0][1].split('=')[0] + '= ' + l.fix)) say(l.id, 'the fix does not mend it'); }
   console.log(`${L.length} lessons, ${wrong} faults`); if (wrong) process.exit(1); }
+// bodies.html must be its source, letter for letter, plus only what stands between the site's own marks
+{ const fs = require('fs'), path = require('path'), r = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8'), same = r('../bodies.html').replace(/<!--site-->[\s\S]*?<!--\/site-->/g, '') === r('bodies.src.html'); console.log('bodies.html carries its page unchanged:', same); if (!same) process.exit(1); }
