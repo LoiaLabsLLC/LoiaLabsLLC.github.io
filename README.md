@@ -2,9 +2,13 @@
 
 The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html and it runs. Nothing to install or build.
 
+**Start with the results:** [nine of them](results/README.md), each with who has checked it and what that leaves out. One was confirmed by an outside mathematician, six are checked in Lean 4, and a [short script](results/check_results.py) works three of them out again. The [Lean folder](results/lean/) lists 5,156 lemmas and lets you pull one out to see what falls.
+
 | Page | What it is |
 |---|---|
-| index.html | Twenty-five toys and Lemma, the prover, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
+| results.html | The results list, written by `node tools/results.js` together with `results/README.md` |
+| lean.html | Every lemma behind the two Dumont–Foata theorems, searchable. `node tools/lean.js` writes it; the list is `results/lean/lemmas.json` |
+| index.html | Twenty-eight toys and Lemma, the prover, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
 | captain.html | The Captain Who Ran: six scenes to play on the Treasure of Lima. After each one, what is on record and what is only told. Its sums are in `assets/pencil.js`, its drawings in `assets/ship.js`, its scenes in `assets/captain.js`; `node tools/captain.js` writes the page |
 | bodies.html | Five worlds: what NASA found, what body the sums allow, and where the sums stop. The page itself is `tools/bodies.src.html`, kept exactly as it was made; `node tools/bodies.js` adds the top bar, the share tags and the link to `bodies_hand_math.pdf` |
 | check.html | Lemma, the prover: a claim about polynomials in one unknown is proved on a whole stretch or broken at a point, with the steps and a certificate. The prover is `assets/prove.js`, the page's own code is `assets/prover.js`, and `assets/check_certificate.py` checks a certificate without either of them |
@@ -17,6 +21,7 @@ The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html
 ## Changing it
 
 - Words on the toys: `tools/make.js`, then `node tools/make.js`
+- Results: `tools/results.js`, then `node tools/results.js`. `node tools/check.js` checks that each one names who has checked it and what is left open, and works out every column of the two skyline toys again.
 - Words on the other pages: `tools/pages.js`, then `node tools/pages.js`
 - Lemma's lessons: `assets/lessons.js`, then `node tools/check.js`. Each page must hold exactly one wrong line.
 - Sums under the toys: `assets/math.js`, then `node tools/check.js`. It fails if one sum is wrong, or if a sum could not fail.
@@ -42,4 +47,4 @@ The Castlink name and logo (`assets/castlink.webp`, `assets/castlink-small.webp`
 
 ## Web address
 
-`SITE` in `tools/make.js` is the one place the address is written. If the domain ever changes, change it there and in `CNAME`, then run `node tools/make.js && node tools/captain.js && node tools/pages.js`.
+`SITE` in `tools/make.js` is the one place the address is written. If the domain ever changes, change it there and in `CNAME`, then run `node tools/make.js && node tools/captain.js && node tools/bodies.js && node tools/pages.js && node tools/results.js && node tools/lean.js`.

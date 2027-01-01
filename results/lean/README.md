@@ -1,0 +1,89 @@
+# Lean
+
+5,156 lemmas and theorems, checked in Lean 4, behind two theorems on the six-variable Dumont–Foata polynomials. To search them: [loialabs.com/lean.html](https://loialabs.com/lean.html).
+
+| File | What it is |
+|---|---|
+| [lemmas.json](lemmas.json) | All 5,156: name, exact statement, the file it is in and the axioms its log prints |
+| [LRI.lean](LRI.lean) | 1,168 of them in one file, ending in `LRT.cornerLR`: the corner check of the cube theorem for every size from 401 up. SHA-256 begins `a7182d04f288a175` |
+| [what_falls.py](what_falls.py) | Reads LRI.lean, finds the 564 lemmas that hold `LRT.cornerLR` up, and says what falls when one is pulled |
+| [Paper2Hankel.lean](Paper2Hankel.lean) | Our check of the counterexample to Zhu's 2018 conjecture, six printed theorems. Shared credit for the counterexample: Cinna Davis, [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) |
+
+```
+python3 what_falls.py LRF.face_up
+```
+
+## Every file and log
+
+All 51 Lean files with their logs are in the public record [doi:10.5281/zenodo.24950427](https://doi.org/10.5281/zenodo.24950427). A file often carries an earlier one whole, so the counts below overlap. The 5,156 counts each name once.
+
+| Lean file | Theorems in its log | Log | Log fingerprint |
+|---|---|---|---|
+| WIRECH.lean | 821 | WIRECH_D84b_r2_log.txt | `23161e8f9596839a` |
+| WIRE5CH.lean | 823 | WIRE5CH_D84c_r2_log.txt | `721e8d94cf618eb7` |
+| WIRE6CH.lean | 874 | WIRE6CH_D86b_log.txt | `5cbaaf1fcac61575` |
+| V1TS.lean | 36 | V1TS_log.txt | `c3784acd67bc15e5` |
+| P11I4.lean | 213 | P11I4_log.txt | `e3591e7e6463745a` |
+| P18MS4.lean | 997 | P18MS4_log.txt | `1d0628cc10fac416` |
+| P18MS4b2.lean | 1,305 | P18MS4b2_log.txt | `afda249baf9d54b1` |
+| P18MS4b3.lean | 1,305 | P18MS4b3_log.txt | `ca1a34cec16bedd9` |
+| P19MSN.lean | 926 | P19MSN_log.txt | `d6946861afc28480` |
+| P20MSA.lean | 855 | P20MSA_p11c2_log.txt | `b54f23eaa2651d62` |
+| ST2MS.lean | 102 | ST2MS_log.txt | `01183f630df37694` |
+| MSR_N.lean | 976 | MSR_N_D88r2_log.txt | `c3da96abc5158a0c` |
+| MSR_A.lean | 1,065 | MSR_A_D88r2_log.txt | `2edb6e043b53fabd` |
+| MSR_B.lean | 1,363 | MSR_B_D88r2_log.txt | `d08ab2541b121ecf` |
+| MSR_C.lean | 1,344 | MSR_C_D88r2_log.txt | `72660b09abdba38c` |
+| MSR_S.lean | 879 | MSR_S_D88r2_log.txt | `d101be0bbb512daa` |
+| WMSQ.lean | 174 | WMSQ_D87_log.txt | `919e08b8dc0579ea` |
+| WMS_A.lean | 1,032 | WMS_A_D87_log.txt | `8ddd6554f1101f7e` |
+| WMS_N.lean | 954 | WMS_N_D87_log.txt | `2146ca5dc9d6e33a` |
+| WMS_B.lean | 1,368 | WMS_B_D87_log.txt | `a296c18a32b4f0fe` |
+| WMS_C.lean | 1,368 | WMS_C_D87_log.txt | `ff088bdbe7313ae6` |
+| WMS_S.lean | 869 | WMS_S_D87_log.txt | `a550b44b5c92d019` |
+| LRT.lean | 1,606 | LRT_D96_log.txt | `49a60cdc6d60262b` |
+| LRP.lean | 79 | LRP_D90_log.txt | `8e67e29a46e7b51f` |
+| LRA.lean | 7 | LRA_D91_log.txt | `1e14e2903be36cd7` |
+| LRS.lean | 797 | LRS_D92_log.txt | `93a933ae5bfd8dcd` |
+| LRF.lean | 1,348 | LRF_D93b_log.txt | `e7d0870522305795` |
+| P3Final.lean | 493 | P3Final_log.txt | `3c41bbab14ade217` |
+| V2T2.lean | 39 | V2T2_log.txt | `c8a411b9b978b113` |
+| V2bP2.lean | 116 | V2bP2_log.txt | `3fd4983eb0ca276e` |
+| V3TA.lean | 171 | V3TA_log.txt | `20044e628c9286d8` |
+| V4SM.lean | 185 | V4SM_log.txt | `a0c67e685ef82508` |
+| P21CMTa.lean | 623 | P21CMTa_log.txt | `18db2eff371755fb` |
+| P22CMTb.lean | 779 | P22CMTb_log.txt | `638a952ac77a3671` |
+| CF1CH.lean | 352 | CF1CH_D70_log.txt | `2c0a6df8819290fd` |
+| CF2CH.lean | 455 | CF2CH_D71_log.txt | `556913dcf53a0600` |
+| CF2BCH.lean | 529 | CF2BCH_D72_log.txt | `0bd29ddcca40cebc` |
+| CF3ACH.lean | 544 | CF3ACH_D73_log.txt | `a2a2b18c4d13e60d` |
+| CF3BCH.lean | 586 | CF3BCH_D74b_log.txt | `463b879b12c6d166` |
+| CF3CCH.lean | 621 | CF3CCH_D75_log.txt | `6c95a36ea0188dca` |
+| CF3DCH.lean | 632 | CF3DCH_D76_log.txt | `9a0241683300b178` |
+| CF4ACH.lean | 672 | CF4ACH_D77_log.txt | `94592514b1ee6ce7` |
+| CF4BCH.lean | 698 | CF4BCH_D78_log.txt | `32dde97ae2acfc4f` |
+| CF4CCH.lean | 726 | CF4CCH_D79r2_log.txt | `2f1b5135bc373e00` |
+| CF4DCH.lean | 741 | CF4DCH_D80r3_log.txt | `4a7cb75bf98cf491` |
+| CF5ACH.lean | 756 | CF5ACH_D81r2_log.txt | `04e1dd36295b698c` |
+| CF5BCH.lean | 767 | CF5BCH_D82r2_log.txt | `69900755d4c32b2c` |
+| CF5CCH.lean | 774 | CF5CCH_D83r2_log.txt | `10d33b9c14c2566f` |
+| WIREQ.lean | 39 | WIREQ_D84a_r2_log.txt | `3ae3a636907518f4` |
+| WIRE6Q.lean | 41 | WIRE6Q_D86a_log.txt | `673d3b4f9f0f4fb4` |
+| LRI.lean | 1,168 | LRI_log_r2.txt | `12e817eff0385965` |
+
+Every theorem in these logs rests on `propext`, `Classical.choice` and `Quot.sound`, or on fewer. Fingerprints are the first 16 hex digits of SHA-256.
+
+## What is not in Lean
+
+Sizes up to 400 for the cube theorem, and up to 2,003 for parts of the threshold, were settled by exact runs. Two arguments for the threshold are pencil proofs. Which step is checked where: [the closing record](https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf). Whether a Lean statement says what the paper says has to be read by a person, and no outside mathematician has done that yet.
+
+## Our other Lean records
+
+- [Matrices whose squares pass](https://zenodo.org/records/24761070): 37 theorems
+- [Landing boxes](https://zenodo.org/records/24760950): 22 theorems
+- [Seven throttle curves](https://zenodo.org/records/24760791): 7 verdicts
+- [Sums over binomials](https://zenodo.org/records/24409918): 10 theorems
+
+## Credit
+
+The work was directed by Joshua W. Davis. Most of the computational work was done with Claude (Anthropic) and Gemini (Google), with support from Grok (xAI). Made by Loia Labs LLC. MIT licence.

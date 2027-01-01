@@ -1,0 +1,103 @@
+# Nine results you can check
+
+From [Loia Labs](https://loialabs.com/). Each one says who has checked it and what that leaves out. The same list with the playable versions is at [loialabs.com/results.html](https://loialabs.com/results.html).
+
+## Checked from outside
+
+### A conjecture from 2018, broken
+
+It said a family of determinants, built on the Jacobi–Stirling triangle, can never drop below zero. Nine numbers in, one of them comes to −7/250.
+
+- **Who has checked it:** Shared credit: Cinna Davis of the Solved Conjectures project posted the same counterexample six minutes before our paper went up, and each of us now cites the other. Lean has passed it twice, once from each side. The mathematician who keeps the list of open problems checked it and marked it disproved. The French site Progresser en maths ran the Solved Conjectures proof again and wrote one of its own for any four weights.
+- **What that leaves out:** That one value below zero ends the conjecture is read from its definition, by hand. Our rule for tables of every size was tried from outside on 60 random cases and held, but nobody outside has checked its proof.
+- [Play it](https://loialabs.com/#zhu) · [The paper](https://zenodo.org/records/25562690/files/hankel_column_weights_v2.pdf) · [Our Lean file](lean/Paper2Hankel.lean) · [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) · [The verdict](https://bishaldeb.com/positivity/themes/SMSCHTP/hankel.html) · [The write-up, in French](https://progresser-en-maths.com/matrice-de-hankel/) · [Code](https://zenodo.org/records/25563222)
+
+## Checked line by line in Lean
+
+### Of 63 patterns, the same one always gives first
+
+Six knobs on a Dumont–Foata polynomial, each full or turned down. Whatever the size, one pattern fails before the rest, so one test answers for all 63.
+
+- **Who has checked it:** Every step that has to hold for all sizes at once is checked in Lean. With the next result, that came to 5,156 lemmas.
+- **What that leaves out:** The smaller sizes rest on exact computer runs. Nobody outside has checked any of it yet.
+- [Play it](https://loialabs.com/#cube) · [The paper](https://zenodo.org/records/24845525/files/cube_v2_2026-12-04.pdf) · [What Lean checked](https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf) · [All 5,156 lemmas](lean.html) · [Lean files and logs](https://zenodo.org/records/24950427)
+
+### And we know how far you can turn it
+
+The breaking point of that one pattern gets smaller with every size. A short formula gives it from size 2,004 up. At size 9,000 it’s off by less than one part in a thousand, and that limit keeps tightening.
+
+- **Who has checked it:** Lean, for the steps that hold at every size. Each one is in the list of 5,156.
+- **What that leaves out:** Sizes up to 2,003 rest on exact runs registered before they were made. Two arguments are pencil proofs nobody outside has checked.
+- [The paper](https://zenodo.org/records/24845789/files/thresholds_v2_2026-12-04.pdf) · [What Lean checked](https://zenodo.org/records/24950485/files/What_is_checked_in_Lean_4.pdf)
+
+### Every edge passes. The middle fails.
+
+A landing box can be safe along all four sides and still break inside. The proof covers every point of the box at once, with no sampling.
+
+- **Who has checked it:** Lean, 22 theorems, including the box whose edges pass and whose centre is at least 2/245 short.
+- **What that leaves out:** It’s a check on a simplified landing: no wind, no drag, no sensor noise.
+- [Play it](https://loialabs.com/#edges) · [The paper](https://zenodo.org/records/24760979/files/Rocket_Dispersion_Lean4_Paper_v5.pdf) · [Lean files and logs](https://zenodo.org/records/24760950)
+
+### It fails both tests. Its square passes.
+
+A matrix can fail the standard positivity test, by −17/4, and its moments can fail theirs, by −34. Square it or cube it and it passes. That settles every moment from the third on.
+
+- **Who has checked it:** Lean, 37 theorems, over the fractions and without calculus.
+- **What that leaves out:** The sharper bounds in the paper need three conditions, and those are proved for one family.
+- [The paper](https://zenodo.org/records/24761105/files/F3_EventualTP2_Lean4_Paper_v7.pdf) · [Lean files and logs](https://zenodo.org/records/24761070)
+
+### Safe at every point, or broken at one
+
+Seven throttle curves. Five are proved to stay inside their limits everywhere. Two are broken by a single exact point, and one of those passes on all four edges.
+
+- **Who has checked it:** Lean checked all seven.
+- **What that leaves out:** The curves are made up, so this says nothing about a real engine. The C version is tested, not proved.
+- [The paper](https://zenodo.org/records/24760867/files/PropCert_Paper_v1.pdf) · [Lean files and code](https://zenodo.org/records/24760791)
+
+## Proved by us. Waiting for somebody to try.
+
+### Try any number. Only 1 survives.
+
+Cube each row of Pascal’s triangle, weight it by x and add it up. At 1 the list passes every test. Any other x above zero breaks it.
+
+- **Who has checked it:** Two separate programs checked the recurrence the proof starts from. The columns you play with are run again by the script below.
+- **What that leaves out:** No outside mathematician has read the proof. The paper says which two steps to go after first.
+- [Play it](https://loialabs.com/#cubes) · [The paper](https://zenodo.org/records/24455422/files/franel.pdf) · [Check it](check_results.py)
+
+### Between 0 and 1, only 1/4 survives
+
+Put an x inside Apéry’s numbers. They pass at 0, at 1/4 and from 1 up. Everywhere else above zero, they break.
+
+- **Who has checked it:** Exact runs, and a proof written out in full. Another group, Knowledge Sense, proved the part from 1 up before we posted ours.
+- **What that leaves out:** No outside mathematician has read our proof.
+- [Play it](https://loialabs.com/#quarter) · [The paper](https://zenodo.org/records/24423600/files/apery_classification_v2_98730236d807f67a.pdf) · [Code](https://zenodo.org/records/24331682) · [Check it](check_results.py)
+
+### 221 pieces. Not one fewer.
+
+The table at the heart of AES encryption, built the two-level way, takes 221 product terms. We had a circuit with 221. This proves nobody will find one with 220.
+
+- **Who has checked it:** A short script rebuilds the table from its definition and checks the proof in seconds. No solver has to be trusted.
+- **What that leaves out:** No outside expert has read it. It’s about the size of the circuit, and it doesn’t weaken AES.
+- [The paper](https://zenodo.org/records/24657129/files/The%20AES%20S-box%20Needs%20Exactly%20221%20Product%20Terms%20A%20Proof%20Checked%20Without%20a%20Solver.pdf)
+
+## Run it
+
+```
+python3 check_results.py
+```
+
+Python's standard library only. It works the 2018 determinant out again, then finds the size at which each x on the two playable cards breaks, and checks the small sizes by a second method. Give it a bigger number, such as `python3 check_results.py 40`, to look further.
+
+`lean/Paper2Hankel.lean` is our Lean 4 file for the 2018 conjecture. It compiled on Lean 4.36.0-rc2 with Mathlib 9d581dff. Its six printed theorems rest on `propext`, `Classical.choice` and `Quot.sound`, with no `sorry`. SHA-256 begins `d6861dd22bc3a274`. To check it, put it in a Lean 4 project that has Mathlib and run `lake env lean Paper2Hankel.lean`.
+
+## Lean
+
+[lean/](lean/) holds the Lean files we can show in full here, the list of all 5,156 lemmas behind the two Dumont–Foata theorems, and a script that pulls one lemma out and says what falls.
+
+## Credit
+
+The counterexample to the 2018 conjecture is shared with Cinna Davis of the [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) project, who posted it first, by six minutes, and has a Lean proof of it. We claim no priority.
+
+The work was directed by Joshua W. Davis. Most of the computational work was done with Claude (Anthropic) and Gemini (Google), with support from Grok (xAI).
+
+Made by Loia Labs LLC. Code in this folder: MIT. Papers: the licence on each record.

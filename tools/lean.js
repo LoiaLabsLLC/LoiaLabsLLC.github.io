@@ -1,0 +1,70 @@
+// Made by Loia Labs LLC. Credit line only: no copyright claim is made in this file;
+// licence terms are in the LICENSE of the record that carries it.
+// node tools/lean.js   writes lean.html and results/lean/README.md from results/lean/lemmas.json
+const fs = require('fs'), path = require('path'), { bar, head, foot, SITE, to } = require('./make.js'), root = path.join(__dirname, '..'), D = JSON.parse(fs.readFileSync(path.join(root, 'results/lean/lemmas.json'), 'utf8')), LEAN = require('../assets/lean.js');
+const n = D.lemmas.length.toLocaleString('en-US'), ctl = D.lemmas.filter((l) => /\.(mf|ctl|ctrl)_/.test(l[0])).length, up = LEAN.n.length - 1, GIT = 'https://github.com/LoiaLabsLLC/LoiaLabsLLC.github.io/blob/main/results/lean/';
+const MORE = [['A 2018 conjecture, broken', '6 theorems', 'results/lean/Paper2Hankel.lean', 'results.html#zhu'], ['Matrices whose squares pass', '37 theorems', to('24761069'), 'results.html#square'], ['Landing boxes', '22 theorems', to('24760949'), 'results.html#edges'], ['Seven throttle curves', '7 verdicts', to('24760790'), 'results.html#throttle'], ['Sums over binomials', '10 theorems', to('24409917'), to('24409973')]];
+fs.writeFileSync(path.join(root, 'lean.html'), head(`${n} lemmas in Lean`, `Every lemma Lean has checked behind two theorems on the Dumont–Foata polynomials. Search all ${n}, read one, or see what falls if you pull it out.`, `A searchable list of ${n} lemmas and theorems checked in the Lean 4 proof assistant, from the book Certified Algebra: Exact Checks. Each shows its exact statement, the axioms it rests on and the public log that records it. Includes what is not in Lean.`) + `<style>
+.bar{position:absolute}body{--bg:#150d1d;--ink:#fff}.page{padding-bottom:30px}.page h1{font-size:clamp(48px,13vw,120px);max-width:11ch;margin-inline:max(0px,calc((100% - 1180px)/2)) auto}.page .lead{max-width:48ch;margin-inline:max(0px,calc((100% - 1180px)/2)) auto}
+.find{padding:0 max(5vw,16px) clamp(44px,7vw,80px)}.find>*{max-width:1180px;margin-inline:auto}#f{display:grid;grid-template-columns:1fr auto;gap:10px}#q{height:60px;width:100%;min-width:0;border:0;border-radius:16px;padding:0 18px;font:700 18px var(--text);background:#fff;color:#150d1d}#f button{min-height:60px;border-radius:16px;background:#ffb454;color:#150d1d;padding:0 20px}#n{font-weight:700;margin-top:16px}
+#list{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px}#list li{background:#241733;border-radius:14px;padding:15px 17px}#list b{color:#ffb454;overflow-wrap:anywhere}#list code{display:block;font:500 15px/1.5 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere;margin-top:7px;white-space:pre-wrap}#list small{display:block;margin-top:9px;font-size:14px;line-height:1.45;color:#c9bcd6}#more{margin-top:14px;min-height:50px}
+section.b{padding:clamp(44px,7vw,92px) max(5vw,16px);background:var(--bg);color:var(--ink)}section.b>*{max-width:1180px;margin-inline:auto}section.b h2{font-size:clamp(34px,8vw,72px);max-width:17ch;margin-inline:max(0px,calc((100% - 1180px)/2)) auto}.intro{font-size:18px;max-width:58ch;margin:14px max(0px,calc((100% - 1180px)/2)) 0!important}pre{background:#05070c;color:#ffe3ad;padding:18px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.5 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;margin-top:20px!important}.go2{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px!important}.go2 .btn{min-height:52px;font-size:17px;padding:0 20px}
+table{width:100%;border-collapse:collapse;margin-top:22px!important}td{padding:13px 12px 13px 0;border-top:3px solid var(--ink);vertical-align:top;font-size:17px}td:last-child{padding-right:0}td a{font-weight:700}.foot{margin-top:0}</style></head><body>
+${bar('lean')}
+<main><div class="page"><h1>${n} lemmas. Lean passed every one.</h1><p class="lead">They’re the small steps behind two theorems on the Dumont–Foata polynomials, from our book on certified algebra. Lean is a program that checks a proof line by line and can’t be talked round.</p></div>
+<div class="find"><form id="f"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search the lemmas" placeholder="Search: cornerLR, 3 / 100"><button type="button" id="any">Any one</button></form><p id="n" role="status">Loading the list.</p><ol id="list"></ol><button id="more" class="btn" hidden>Show more</button></div>
+<section class="b" style="--bg:#ffb454;--ink:#150d1d"><h2>How to read one</h2><pre><code>theorem inc12x (j : ℕ) (hj : 398 ≤ j) :
+  rx12 (j + 1) - rx12 j ≤ 3 / 100</code></pre><p class="intro">Take any whole number j from 398 up. This ratio climbs by at most 3/100 when you go to the next j. That’s one claim about endlessly many numbers, and Lean has passed the proof of it.</p><div class="go2"><a class="btn" href="index.html#lean">Pull one out and see what falls</a></div></section>
+<section class="b" style="--bg:#3a00ff;--ink:#fff"><h2>What they add up to</h2><p class="intro"><b>One pattern of 63 always gives first</b>, at every size. And <b>we know how far you can turn it</b> before it does. Lean checked the steps that cover all the large sizes at once.</p><p class="intro"><b>What’s not in Lean.</b> The smaller sizes were settled one at a time by exact runs. Two arguments for the second theorem are pencil proofs. And Lean checks the statement as it’s written in the file: that it says what the paper says is a thing people have to read. No outside mathematician has done that yet.</p><div class="go2"><a class="btn" href="${to('24950484')}">Which step is checked where</a><a class="btn two" href="${to('24517068')}">First theorem</a><a class="btn two" href="${to('24423913')}">Second theorem</a><a class="btn two" href="${to('24817879')}">The book</a></div></section>
+<section class="b" style="--bg:#f3efe4;--ink:#111"><h2>Run them yourself</h2><p class="intro">All ${D.files.length} Lean files and their logs are in one public record. Every log ends each theorem with the rules it rests on, and they’re the three that any Mathlib proof may use. ${ctl} of the lemmas are controls and tests that must fail, so the method has a way to say no.</p><div class="go2"><a class="btn" href="${to('24950426')}">Files and logs on Zenodo</a><a class="btn two" href="${GIT.replace('/blob/', '/tree/').slice(0, -1)}">The Lean folder on GitHub</a></div>
+<table><tbody>${MORE.map(([t, c, f, p]) => `<tr><td><a href="${p}">${t}</a></td><td>${c}</td><td><a href="${f}"${f.startsWith('results') ? ' download' : ''}>Lean</a></td></tr>`).join('')}</tbody></table></section></main>
+${foot}
+<script src="assets/lean.js"></script>
+<script>
+{ const $=q=>document.querySelector(q),AX=['propext','Classical.choice','Quot.sound'],at=new Map(LEAN.n.map((x,i)=>[x,i])),top=LEAN.n.length-1;let D=null,hit=[],shown=0;
+const falls=i=>{const d=new Set([i]);for(let k=i+1;k<=top;k++)if(LEAN.p[k].some(j=>d.has(j)))d.add(k);return d.size-1};
+const row=([n,s,f,a])=>{const li=document.createElement('li'),b=document.createElement('b'),c=document.createElement('code'),m=document.createElement('small'),i=at.get(n),F=D.files[f];b.textContent=n;c.textContent=s;const ax=AX.filter((_,k)=>a>>k&1);m.textContent=(i===top?'This is the theorem in the middle of the picture. '+top+' lemmas hold it up. ':i>=0?'Pull it and '+falls(i)+' fall, the theorem at the top among them. ':'')+(ax.length?'Rests on '+ax.join(', ')+'.':'Rests on no axioms at all.')+' File '+F[0]+', log '+F[2]+'.';li.append(b,c,m);return li};
+const more=()=>{$('#list').append(...hit.slice(shown,shown+=30).map(row));$('#more').hidden=shown>=hit.length},show=(L,t)=>{hit=L;shown=0;$('#list').textContent='';more();$('#n').textContent=t};
+const go=()=>{if(!D)return;const w=$('#q').value.trim().toLowerCase();if(!w)return show(D.lemmas,D.lemmas.length.toLocaleString('en-US')+' of them, in order of name.');const s=w.replace(/\\s+/g,' '),L=D.lemmas.filter(l=>l[0].toLowerCase().includes(s)||l[1].toLowerCase().includes(s));show(L,L.length?L.length.toLocaleString('en-US')+(L.length===1?' lemma':' lemmas')+' with that in it.':'Nothing with that in it. Try a name like cornerLR, or a piece of a formula.')};
+$('#f').onsubmit=e=>{e.preventDefault();go()};$('#q').oninput=go;$('#more').onclick=more;$('#any').onclick=()=>{if(D){$('#q').value='';show([D.lemmas[Math.floor(Math.random()*D.lemmas.length)]],'One of '+D.lemmas.length.toLocaleString('en-US')+'.')}};
+fetch('results/lean/lemmas.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;const h=decodeURIComponent(location.hash.slice(1));if(h)$('#q').value=h;go()}).catch(()=>{$('#n').innerHTML='The list didn’t load. It’s also <a href="results/lean/lemmas.json">here as a file</a>.'}) }
+</script></body></html>
+`);
+fs.writeFileSync(path.join(root, 'results/lean/README.md'), `# Lean
+
+${n} lemmas and theorems, checked in Lean 4, behind two theorems on the six-variable Dumont–Foata polynomials. To search them: [loialabs.com/lean.html](${SITE}lean.html).
+
+| File | What it is |
+|---|---|
+| [lemmas.json](lemmas.json) | All ${n}: name, exact statement, the file it is in and the axioms its log prints |
+| [LRI.lean](LRI.lean) | ${D.files.find((f) => f[0] === 'LRI.lean')[3].toLocaleString('en-US')} of them in one file, ending in \`LRT.cornerLR\`: the corner check of the cube theorem for every size from 401 up. SHA-256 begins \`a7182d04f288a175\` |
+| [what_falls.py](what_falls.py) | Reads LRI.lean, finds the ${up} lemmas that hold \`LRT.cornerLR\` up, and says what falls when one is pulled |
+| [Paper2Hankel.lean](Paper2Hankel.lean) | Our check of the counterexample to Zhu's 2018 conjecture, six printed theorems. Shared credit for the counterexample: Cinna Davis, [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) |
+
+\`\`\`
+python3 what_falls.py LRF.face_up
+\`\`\`
+
+## Every file and log
+
+All ${D.files.length} Lean files with their logs are in the public record [doi:10.5281/zenodo.24950427](https://doi.org/10.5281/zenodo.24950427). A file often carries an earlier one whole, so the counts below overlap. The ${n} counts each name once.
+
+| Lean file | Theorems in its log | Log | Log fingerprint |
+|---|---|---|---|
+${D.files.map((f) => `| ${f[0]} | ${f[3].toLocaleString('en-US')} | ${f[1]} | \`${f[2]}\` |`).join('\n')}
+
+Every theorem in these logs rests on \`propext\`, \`Classical.choice\` and \`Quot.sound\`, or on fewer. Fingerprints are the first 16 hex digits of SHA-256.
+
+## What is not in Lean
+
+Sizes up to 400 for the cube theorem, and up to 2,003 for parts of the threshold, were settled by exact runs. Two arguments for the threshold are pencil proofs. Which step is checked where: [the closing record](${to('24950484')}). Whether a Lean statement says what the paper says has to be read by a person, and no outside mathematician has done that yet.
+
+## Our other Lean records
+
+${MORE.slice(1).map(([t, c, f]) => `- [${t}](${f}): ${c}`).join('\n')}
+
+## Credit
+
+The work was directed by Joshua W. Davis. Most of the computational work was done with Claude (Anthropic) and Gemini (Google), with support from Grok (xAI). Made by Loia Labs LLC. MIT licence.
+`);
+console.log('lean.html', n, 'lemmas,', D.files.length, 'files,', up, 'under the theorem,', ctl, 'controls');
