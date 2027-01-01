@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'), DP = 'https://loialabs.com/depositpages/', SITE = 'https://loialabs.com/', // the one place the address is written; the file CNAME holds it for GitHub
   MATH = require('../assets/math.js'), RECORDS = new Function(fs.readFileSync(path.join(__dirname, '../assets/records.js'), 'utf8') + ';return RECORDS')(), many = (k) => RECORDS.filter((r) => r.k === k).length, REC = Object.fromEntries(RECORDS.map((r) => [r.id, r])), to = (id) => { if (!REC[id]?.u) throw new Error('no direct link for ' + id); return REC[id].u; }; // one tap: the PDF, the 3D page itself, or the record
 const C = [
-  ['world', '#060d18', '#fff', '#ffd58a', 'Exact mathematics. No limits.', 'An independent research laboratory. One method runs through all of it: certified algebra with exact checks.', [[`All ${many('Paper')} papers`, 'papers.html', 1], ['The book', '24817879', 1], ['How we check', 'method.html', 1]]],
+  ['world', '#060d18', '#fff', '#ffd58a', 'Exact mathematics. No limits.', 'An independent research laboratory. One method runs through all of it: certified algebra with exact checks.', [[`${many('Paper')} papers`, 'papers.html', 1], ['The book', '24817879', 1], ['Method', 'method.html', 1]]],
   ['zhu', '#6d0b1f', '#fff', '#ffd23f', 'Conjectured in 2018. It breaks right here.', 'It said this can never come out below zero. Turn q up. Lean checked the sum, and the mathematician who keeps the list agrees.', [['The paper', '24332238'], ['Who checked it', 'results.html#zhu'], ['Run it in Lean', 'https://live.lean-lang.org/#url=https%3A%2F%2Floialabs.com%2Fresults%2Flean%2FPaper2Hankel.lean']]],
   ['lemma', '#0a0d15', '#e8ecf4', '#5fc8ff', 'Make a claim. Lemma proves it or breaks it.', 'Not at a few test points. Everywhere, in exact fractions, with a certificate anyone can check.', [['See the proof', 'check.html'], ['The book', '24817879']]],
   ['cubes', '#ffcf1f', '#1b1400', '#1b1400', 'Try any number. Only 1 survives.', 'Cube a row of Pascal’s triangle, weight it by x, add it up. Do it row after row. Above zero, every x breaks the list but one.', [['The paper', '24455421'], ['All results', 'results.html']]],
@@ -36,6 +36,20 @@ const C = [
   ['quiz', '#ff9db5', '#3a0015', '#fff', 'Five numbers. Four fooled somebody.', 'You get one try at each.', [['How we check', 'method.html']]],
   ['wall', '#1a49d6', '#fff', '#ffd23f', 'Every brick is a piece of our work.', 'White is papers, yellow is 3D, blue is code. Tap one.', [['Open this one', 'papers.html', 1], [`All ${many('Paper')} papers`, 'papers.html']]],
   ['yours', '#ff4a26', '#1b0803', '#fff', 'Got a number that has to be right?', 'Send it over. You can try it here first. This box works in whole numbers and doesn’t round.', [['Work with us', 'contact.html'], ['Write to us', 'mailto:joshua@loialabs.com']]]];
+// what stands round the glass: where it is in the picture (shares of its width and height, printed by the tracer into tools/orrery/places.txt), and what it is
+const PLACES = Object.fromEntries(fs.readFileSync(path.join(__dirname, 'orrery/places.txt'), 'utf8').trim().split('\n').map((l) => l.split(' ')).map(([k, x, y, r]) => [k, [+x, +y, +r]])), RIDES = [
+  ['cube', 'Turn any knob up. It always falls.', 'Each sheet is one level of our ratio. Hot is high, cold is low.', '23827461'],
+  ['tablet', 'We checked 3,206 receipts from 4,000 years ago.', '96.5 in 100 add up.', '25738023'],
+  ['coin', 'They gave Captain Thompson Lima’s gold. He ran.', 'It’s 1820, and you’re him.', 'captain.html', 'Play his story'],
+  ['compass', 'Captains steered by 20 islands and rocks that were never there.', 'It’s in their logbooks.', '25730801'],
+  ['tooth', 'Hot rain in two minutes? Nothing lands before four.', 'We timed the day the dinosaurs’ asteroid hit.', '25674194'],
+  ['chip', 'It takes 121. Nobody will ever do it with 120.', 'A 4-bit multiplier, and the proof is one fraction.', '24540314'],
+  ['lens', 'The Sun can bend a galaxy into a ring.', 'Line it up and the light goes round both sides.', '25026307'],
+  ['asteroid', 'Apophis comes by on 13 April 2029.', 'About 20,000 miles up.', '25021196'],
+  ['saturn', 'Jupiter and Saturn met three times in 7 BC.', 'It’s one old answer to the Star of Bethlehem.', '24833270'],
+  ['ocean', 'The sea came up and the doors shut.', 'In the Ice Age you could walk to America.', '25731655'],
+  ['person', 'Got a number that has to be right?', 'Send it over.', 'contact.html', 'Work with us'],
+  ['rings', 'Six knobs, 63 ways to turn some down. One gives way first.', 'So one test answers for all 63.', '24517068']];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), href = (u) => (/^\d+$/.test(u) ? to(u) : u);
 const bar = (cur) => `<header class="bar"><a class="name" href="index.html">Loia Labs</a><nav aria-label="Site">${[['papers', 'Papers'], ['results', 'Results'], ['check', 'Prove'], ['light', '<span class="w">Light&nbsp;</span>Lab']].map(([p, t]) => `<a${p === 'papers' ? ' class="pap"' : ''} href="${p}.html"${cur === p ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="hire" href="contact.html"${cur === 'contact' ? ' aria-current="page"' : ''}>Contact</a></nav></header>`;
 const head = (title, desc, search) => `<!doctype html>
@@ -47,6 +61,7 @@ const head = (title, desc, search) => `<!doctype html>
 <!-- Made by Loia Labs LLC -->
 `;
 const foot = `<footer class="foot"><div><p><b>Loia Labs LLC</b><br>A small independent lab in North Carolina.</p><p><a href="papers.html">All ${many('Paper')} papers</a><br><a href="papers.html#3d">${many('3D')} pages in 3D</a><br><a href="papers.html#code">${many('Code')} code and data records</a><br><a href="results.html">Results you can check</a><br><a href="lean.html">5,400 lemmas in Lean</a><br><a href="light.html">The Light Lab</a><br><a href="method.html">How we check</a><br><a href="teach.html">Lessons and worksheets</a></p><p>Projects, grants, partners<br><a href="mailto:joshua@loialabs.com">joshua@loialabs.com</a></p><p>Research and corrections<br><a href="mailto:research@loialabs.com">research@loialabs.com</a></p><p>Help with our tools<br><a href="mailto:support@loialabs.com">support@loialabs.com</a></p><p><a href="https://x.com/loialabsllc">@loialabsllc on X</a><br><a href="https://github.com/LoiaLabsLLC">Code on GitHub</a></p><p><a href="https://castlink.fish">Castlink™</a><br>Our fishing app. Not open yet.</p></div></footer>`;
+const ORR = () => `<div class="orr"><img class="still" src="assets/glass-1000.webp" srcset="assets/glass-1000.webp 1000w, assets/glass-2000.webp 2000w" sizes="(max-width:859px) 180vw, 100vw" width="2000" height="1650" fetchpriority="high" alt="A glass cube the size of a building stands on one corner over dark water. Lit sheets run through it, blue at the top and orange at the foot. Six rings of light circle it, with a clay tablet, a coin, a compass, a dinosaur tooth, a computer chip, a lens, an asteroid, Saturn and a globe drawn in light. One person stands in front.">${RIDES.map(([k, t, n, l, g]) => { if (!/\.html$/.test(l)) to(l); const [x, y, r] = PLACES[k]; return `<button data-k="${k}" data-x="${x}" data-y="${y}" data-r="${r}" data-t="${esc(t)}" data-n="${esc(n)}" data-l="${l}"${g ? ` data-g="${g}"` : ''} aria-label="${esc(t)}"></button>`; }).join('')}</div>`;
 module.exports = { bar, head, foot, DP, SITE, RECORDS, many, to };
 // on a card the paper comes first, in plain sight; the full names of all its links stand under the pencil work
 const READ = { 'The paper': 'Read the paper', 'The study': 'Read the study', 'The proof': 'Read the proof', 'The book': 'Read the book', 'The dossier': 'Read the dossier' }, tidy = (L) => [...L].sort((a, b) => !!READ[b[0]] - !!READ[a[0]]).map(([t, u, k]) => [READ[t] || t.replace(/^More .* in 3D$/, 'More in 3D').replace(/^(?!More ).* in 3D$/, 'See it in 3D'), u, k, t]);
@@ -56,14 +71,14 @@ if (require.main === module) {
   const cards = C.map(([id, bg, ink, pop, h, p, L], i) => `<section class="card" id="${id}" style="--bg:${bg};--ink:${ink};--pop:${pop}" data-toy="${id}" data-more="${L.filter((l) => !l[2]).map(([t, u]) => t + '|' + href(u)).join('~')}" aria-label="${esc(h)}">
 <canvas aria-hidden="true"></canvas>
 <div class="top">${i ? `<h2>${esc(h)}</h2>` : `<h1>${esc(h)}</h1>`}<p class="line">${esc(p)}</p></div>
-<div class="toy"></div>
+<div class="toy">${id === 'world' ? ORR() : ''}</div>
 <div class="low"><p class="read" role="status"></p><p class="note"></p><div class="tools"></div><div class="go">${MATH[id] ? '<button class="how" aria-label="Show the math"><span class="wide">Show the math</span><span class="slim">The math</span></button>' : ''}${tidy(L).map(([t, u, k, full], j) => `<a class="btn${j || MATH[id] ? ' two' : ''}" href="${href(u)}"${t !== full || / in 3D$/.test(t) ? ` aria-label="${esc(full || t)}"` : ''}${k ? ' data-link' : ''}${t === 'Play the story' || t === 'See the proof' ? ' style="background:var(--pop);color:#241204;box-shadow:none;order:-1"' : ''}${t === 'castlink.fish' ? ' style="background:#0c1617;box-shadow:none;padding:0 6px;border-radius:14px;overflow:hidden"><img src="assets/castlink-small.webp" width="113" height="46" alt="Castlink, at castlink.fish"></a>' : `>${esc(t).replace(/^(See it in |More in )3D$/, '<span class="lo">$1</span>3D')}</a>`}`).join('')}</div></div>
 </section>`).join('\n');
   const css = `<style>
 html{scroll-snap-type:y mandatory;background:#111}html.calm{scroll-snap-type:none}
 .card{position:relative;height:100vh;height:100svh;min-height:560px;scroll-snap-align:start;scroll-snap-stop:always;background:var(--bg);color:var(--ink);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(76px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .card canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-#world{background:#060d18 url(assets/world-tall.jpg) 50% 12%/cover}@media(max-width:700px){#bodies h2{max-width:none;font-size:8.7vw;line-height:1.08}}#bodies .go .btn{background:#fff;color:#1b0803;order:-1}#bodies .go .how{background:none;color:#fff;box-shadow:inset 0 0 0 2px currentColor}#world h1{max-width:none}#world .top{text-shadow:0 1px 18px #02060c}#world .btn:not(.two){background:#fff;color:#06121f}@media(min-aspect-ratio:1/1){#world{background-image:url(assets/world-wide.jpg);background-position:70% 60%}}
+#world{background:#0a0b13}#world .top,#world .low{z-index:2}#world>canvas{z-index:1}#world .toy{container-type:size}.orr{--u:min((100cqw + 32px)/4.5,100cqh/3.42);position:absolute;width:calc(var(--u)*8);aspect-ratio:2000/1650;left:calc(50% - var(--u)*4);top:calc((100% - var(--u)*3.42)/2 - var(--u)*1.03);isolation:isolate}.orr img{position:absolute;inset:0;width:100%;height:100%;display:block}.orr .glass{position:absolute;display:block}.orr button{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;opacity:0}#world .read{font-size:clamp(16.5px,4.6vw,24px);line-height:1.16;height:2.32em;min-height:0;overflow:hidden}#world .note{height:2.7em;min-height:0;overflow:hidden}@media(max-width:439px){#world .go>*{padding:0 9.5px}}@media(max-width:700px){#bodies h2{max-width:none;font-size:8.7vw;line-height:1.08}}#bodies .go .btn{background:#fff;color:#1b0803;order:-1}#bodies .go .how{background:none;color:#fff;box-shadow:inset 0 0 0 2px currentColor}#world h1{max-width:none}#world .top{text-shadow:0 1px 18px #02060c}#world .btn:not(.two){background:#fff;color:#06121f}
 .top,.low{position:relative;pointer-events:none}.low a,.low button{pointer-events:auto}
 .card h1,.card h2{font-size:clamp(36px,min(11.4vw,7.2svh),68px);max-width:14ch}
 .line{margin-top:10px;font-size:clamp(15px,4.1vw,18px);line-height:1.38;max-width:44ch}
@@ -106,6 +121,7 @@ ${cards}
 <script src="assets/lessons.js"></script>
 <script src="assets/lemma.js"></script>
 <script src="assets/ship.js"></script>
+<script src="assets/cube.js"></script>
 <script src="assets/toys.js"></script>
 <script src="assets/loop.js"></script>
 </body></html>
