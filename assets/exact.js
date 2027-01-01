@@ -21,6 +21,6 @@ const Exact = (() => {
   function decimal(v, places = 6) { const s = v.n < 0n ? '−' : '', n = abs(v.n), w = n / v.d; let r = n % v.d, f = ''; if (r && w === 0n) { let k = 0, q = r; while (q * 10n < v.d && k < 400) { q *= 10n; k++; } places = k + 4; if (k > 8) { const e = (n * 10n ** BigInt(k + 4)) / v.d, t = e.toString(); return s + t[0] + '.' + t.slice(1, 4) + ' × 10^−' + (k + 4 - t.length + 1); } } for (let i = 0; i < places && r; i++) { r *= 10n; f += r / v.d; r %= v.d; } return s + group(w.toString()) + (f ? '.' + f : '') + (r ? '…' : ''); }
   const show = (v) => (v.d === 1n ? (v.n < 0n ? '−' : '') + group(abs(v.n).toString()) : v.d.toString().length + v.n.toString().length < 15 ? (v.n < 0n ? '−' : '') + group(abs(v.n).toString()) + '/' + group(v.d.toString()) : decimal(v));
   const html = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*/g, '×').replace(/ \/ /g, ' ÷ ').replace(/-/g, '−').replace(/\^\(([^)]*)\)/g, '<sup>$1</sup>').replace(/\^(−?\d+)/g, '<sup>$1</sup>');
-  return { make, value, check, sub, cmp, decimal, show, html };
+  return { make, add, sub, mul, div, cmp, clean, value, check, decimal, show, html };
 })();
 if (typeof module !== 'undefined') module.exports = Exact;

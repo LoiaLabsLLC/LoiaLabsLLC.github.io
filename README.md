@@ -4,9 +4,10 @@ The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html
 
 | Page | What it is |
 |---|---|
-| index.html | Twenty-two toys and an AI assistant named Lemma, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
+| index.html | Twenty-four toys and Lemma, the prover, one a screen, each on a real result. "Show the math" proves the sums again on the reader's own device. |
 | captain.html | The Captain Who Ran: six scenes to play on the Treasure of Lima. After each one, what is on record and what is only told. Its sums are in `assets/pencil.js`, its drawings in `assets/ship.js`, its scenes in `assets/captain.js`; `node tools/captain.js` writes the page |
 | bodies.html | Five worlds: what NASA found, what body the sums allow, and where the sums stop. The page itself is `tools/bodies.src.html`, kept exactly as it was made; `node tools/bodies.js` adds the top bar, the share tags and the link to `bodies_hand_math.pdf` |
+| check.html | Lemma, the prover: a claim about polynomials in one unknown is proved on a whole stretch or broken at a point, with the steps and a certificate. The prover is `assets/prove.js`, the page's own code is `assets/prover.js`, and `assets/check_certificate.py` checks a certificate without either of them |
 | teach.html | Teach Lemma: ten lessons where the reader is the teacher, with worksheets to print |
 | light.html | The Light Lab: seven camera tricks for a phone |
 | papers.html | The papers: where to start, then all of them by subject, searchable, with the 3D pages and code records. library.html is the old address and sends people on |
@@ -22,6 +23,8 @@ The site of Loia Labs LLC, at https://loialabs.com. Plain files: open index.html
 - The library refreshes itself every Monday from the DepositPages list (`tools/refresh.py`).
 
 ## Lemma
+
+She has two jobs. On check.html and the home page she settles claims, and her words there are the result. On teach.html she plays a pupil who gets things wrong on purpose.
 
 `assets/lemma.js` draws the face, its peel, the ten electrodes and the beams by sums alone; the face is invented; there is no photo, no real person and no library. Nothing Lemma says is generated. Touch the glass or the neck and she burns a smile into the page, which heals. Put her right and she burns the wrong answers out. "No lasers", calm mode, and a device set to reduce motion all skip the show and keep the result. Enter fires, P peels.
 
