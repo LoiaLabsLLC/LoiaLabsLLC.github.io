@@ -8,7 +8,7 @@
 | [LRI.lean](LRI.lean) | 1,168 of them in one file, ending in `LRT.cornerLR`: the corner check of the cube theorem for every size from 401 up. SHA-256 begins `a7182d04f288a175` |
 | [what_falls.py](what_falls.py) | Reads LRI.lean, finds the 564 lemmas that hold `LRT.cornerLR` up, and says what falls when one is pulled |
 | [part9/](part9/) | The four Lean files of the book’s Part IX, 141 lemmas: P3Algebra (the finite algebra of Chapter 48), P3TP2 (two tables with no negative 2 by 2 minor have a product with none), P3Cut (every moment is a sum over paths cut in the middle), P3T1 (the one chain that fails at a single place). They ran on Lean 4.36.0-rc2 with Mathlib 9d581dff and have not been run again on a newer version |
-| [Paper2Hankel.lean](Paper2Hankel.lean) ([run it](https://live.lean-lang.org/#url=https%3A%2F%2Floialabs.com%2Fresults%2Flean%2FPaper2Hankel.lean)) | Our check of the counterexample to Zhu's 2018 conjecture, six printed theorems. Shared credit for the counterexample: Cinna Davis, [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) |
+| [Paper2Hankel.lean](Paper2Hankel.lean) ([run it](https://live.lean-lang.org/#url=https%3A%2F%2Floialabs.com%2Fresults%2Flean%2FPaper2Hankel.lean)) | Our check of the counterexample to Zhu's 2018 conjecture, six printed theorems. The credit for the counterexample is shared between Loia Labs and Cinna Davis's [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) |
 
 ```
 python3 what_falls.py LRF.face_up
@@ -108,4 +108,6 @@ Sizes up to 400 for the cube theorem, and up to 2,003 for parts of the threshold
 
 ## Credit
 
-The work was directed by Joshua W. Davis. Most of the computational work was done with Claude (Anthropic) and Gemini (Google), with support from Grok (xAI). Made by Loia Labs LLC. MIT licence.
+The work was directed by the author. Most of the computational work was done with Claude (Anthropic) and Gemini (Google), with support from Grok (xAI). The text was drafted with AI assistance from the project's records and edited by the author, who takes responsibility for its contents.
+
+Made by Loia Labs LLC. MIT licence.

@@ -8,7 +8,7 @@ From [Loia Labs](https://loialabs.com/). Each one says who has checked it and wh
 
 It said a family of determinants, built on the Jacobi–Stirling triangle, can never drop below zero. Nine numbers in, one of them comes to −7/250.
 
-- **Who has checked it:** Shared credit: Cinna Davis of the Solved Conjectures project posted the same counterexample six minutes before our paper went up, and each of us now cites the other. Lean has passed it twice, once from each side. The mathematician who keeps the list of open problems checked it and marked it disproved. The French site Progresser en maths ran the Solved Conjectures proof again and wrote one of its own for any four weights.
+- **Who has checked it:** The credit is shared between Loia Labs and Cinna Davis’s Solved Conjectures project, which posted the same counterexample six minutes before our paper went up. Each now cites the other. Lean has passed it twice, once from each side. The mathematician who keeps the list of open problems checked it and marked it disproved. The French site Progresser en maths ran the Solved Conjectures proof again and wrote one of its own for any four weights.
 - **What that leaves out:** That one value below zero ends the conjecture is read from its definition, by hand. Our rule for tables of every size was tried from outside on 60 random cases and held, but nobody outside has checked its proof.
 - [Play it](https://loialabs.com/#zhu) · [Run it in Lean](https://live.lean-lang.org/#url=https%3A%2F%2Floialabs.com%2Fresults%2Flean%2FPaper2Hankel.lean) · [The paper](https://zenodo.org/records/25562690/files/hankel_column_weights_v2.pdf) · [Our Lean file](lean/Paper2Hankel.lean) · [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) · [The verdict](https://bishaldeb.com/positivity/themes/SMSCHTP/hankel.html) · [The write-up, in French](https://progresser-en-maths.com/matrice-de-hankel/) · [Code](https://zenodo.org/records/25563222)
 
@@ -118,8 +118,8 @@ The 4-bit multiplier and the first DES S-box: it builds each one, lists every ca
 
 ## Credit
 
-The counterexample to the 2018 conjecture is shared with Cinna Davis of the [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) project, who posted it first, by six minutes, and has a Lean proof of it. We claim no priority.
+The credit for the counterexample to the 2018 conjecture is shared between Loia Labs and Cinna Davis's [Solved Conjectures](https://github.com/1337isnot1337/solved-conjectures) project, which posted it first, by six minutes, and has a Lean proof of it. We claim no priority.
 
-The work was directed by Joshua W. Davis. Most of the computational work was done with Claude (Anthropic) and Gemini (Google), with support from Grok (xAI).
+The work was directed by the author. Most of the computational work was done with Claude (Anthropic) and Gemini (Google), with support from Grok (xAI). The text was drafted with AI assistance from the project's records and edited by the author, who takes responsibility for its contents.
 
 Made by Loia Labs LLC. Code in this folder: MIT. Papers: the licence on each record.
