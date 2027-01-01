@@ -104,7 +104,7 @@ ${bar('contact')}
 <li><b>Jet Propulsion Laboratory</b><span>A table gave a Europa Clipper file the year 2026 instead of 2025. Fixed.</span></li>
 <li><b>NASA Exoplanet Archive</b><span>Two nearby stars stood 2.2 and 1.6 times too far away. Confirmed.</span></li>
 <li><b>US Geological Survey</b><span>In a copy of its mines table, 36 deposits in Peru had lost their minus signs and stood in the Arabian Sea. Passed to the team that keeps it.</span></li>
-<li><b>A mathematician’s list of open problems</b><span>We reported that a conjecture from 2018 is false. He checked it and agrees, and <a href="https://bishaldeb.com/positivity/themes/SMSCHTP/hankel.html">his list now says disproved</a>, with thanks. <a href="index.html#zhu">See it break</a></span></li></ul></section>
+<li><b>A mathematician’s list of open problems</b><span>We reported that a conjecture from 2018 is false. He checked it and agrees, and <a href="https://bishaldeb.com/positivity/themes/SMSCHTP/hankel.html#:~:text=Generalised%20Jacobi">his list now says disproved</a>, with thanks. <a href="index.html#zhu">See it break</a></span></li></ul></section>
 <section class="b" style="--bg:#ffd23f;--ink:#1d1600"><h2>What we take on</h2><ul class="grid">
 <li><h3>Check a report or a table</h3>Every printed number beside the one we get, with the way there. <a href="${to('25021196')}">Like this one, on NASA</a></li>
 <li><h3>Prove a limit</h3>Safe at the points you tested isn’t safe in between. We cover the whole box, and where it fits, a proof program reads it too. <a href="${to('24760978')}">Like this one, on landing rockets</a></li>
