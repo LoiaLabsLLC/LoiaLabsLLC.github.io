@@ -50,7 +50,7 @@
 24410465 Paper: lawb_paper.pdf 0.7 MB | application/octet-stream | attachment; filename=lawb_paper.pdf
 24659634 Paper: Magnet Motors Why a Closed Loop Does No Work, Worked by Hand.pdf 0.2 MB | application/octet-stream | attachment; filename="Magnet Motors Why a Closed Loop Does N
 24423913 Paper: thresholds_v2_2026-12-04.pdf 2.1 MB | application/octet-stream | attachment; filename=thresholds_v2_2026-12-04.pdf
-24886914 Paper: Reusing_a_Winternitz_key.pdf 0.7 MB | application/octet-stream | attachment; filename=Reusing_a_Winternitz_key.pdf
+24886914 Paper: Reusing_a_Winternitz_key_v3.pdf 0.6 MB (record 25885678; not yet fetched by refresh.py)
 24816136 Paper: physics_without_calculus.pdf 0.1 MB | application/octet-stream | attachment; filename=physics_without_calculus.pdf
 24760865 Paper: PropCert_Paper_v1.pdf 0.6 MB | application/octet-stream | attachment; filename=PropCert_Paper_v1.pdf
 24658318 Paper: Proteins and Peptides Under Exact Checks Codon Counts, Levinthal's Number and th.pdf 0.5 MB | also in ['24659344'] | application/octet-stream | attachment; filename="Proteins and Peptides Under Exact Chec
@@ -102,7 +102,7 @@
 24761069 Code: record 24761070
 24760949 Code: record 24760950
 24423810 Code: record 24423811
-24886922 Code: record 24891742
+24886922 Code: record 25885731
 24816710 Code: record 24816711
 24760790 Code: record 24760791
 24331681 Code: record 24331682

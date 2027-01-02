@@ -98,11 +98,11 @@ The table at the heart of AES encryption, built the two-level way, takes 221 pro
 
 ### Use a one-time key twice: 1 in 337,225
 
-A Winternitz key is good for one message. Use it twice, at the size inside SLH-DSA-128, and the chance that a random third message can be forged is 2.965378341180 in a million, certified to twelve figures. The formula people use comes out about 11% too high.
+A Winternitz key is good for one message. Use it twice, at the size inside SLH-DSA-128, and the chance that a random third message can be forged is 2.965378341180 in a million, certified to twelve figures. The formula people use comes out about 11% too high. The average hides a split: the typical reuse leaves 29 bits, but 1 in 100 leave 14.3 bits or less. A signer who retries until the checksum is at most 255, 1.38 tries on average, lifts that weakest 1% to 24.2 bits.
 
-- **Who has checked it:** The run was sealed before it started. On small keys it matches a count of every case. We also threw three billion random tries at it: 1 in 329,888, about as close as luck allows.
-- **What that leaves out:** No outside expert has read it. It’s an average, and it assumes a perfect hash.
-- [Play it](https://loialabs.com/#reuse) · [The paper](https://zenodo.org/records/24891696/files/Reusing_a_Winternitz_key.pdf) · [Code and logs](https://zenodo.org/records/24891742) · [Three billion tries](one_time_key_tries.js)
+- **Who has checked it:** The run was sealed before it started. On small keys it matches a count of every case. We also threw three billion random tries at it: 1 in 329,888, about as close as luck allows. The split and the fix were sealed too: a million reuses each, every one counted exactly.
+- **What that leaves out:** No outside expert has read it. It assumes a perfect hash, and the fix needs a signer that can retry.
+- [Play it](https://loialabs.com/#reuse) · [The paper](https://zenodo.org/records/25885678/files/Reusing_a_Winternitz_key_v3.pdf) · [Code and logs](https://zenodo.org/records/25885731) · [Three billion tries](one_time_key_tries.js)
 
 ## Run it
 
